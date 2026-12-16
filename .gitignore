@@ -1,0 +1,34 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+devtoolSSH*
+# Playwright login state (Vast.ai session) — keep outside the repository
+storage-state*.json
+*.storage.json
+.auth/
+# hidden evaluation inputs — only manifest.csv may be committed
+hidden_eval/
+hidden_eval_*.zip
+# weights go to the Release hw-final, not to git
+*.pt
+*.safetensors
+adapter.tar.gz
+# datasets and training runs
+datasets/
+data/raw/
+runs/
+wandb/
+# build and tool output
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+venv/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

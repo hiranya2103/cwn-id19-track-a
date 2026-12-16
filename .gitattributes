@@ -1,0 +1,13 @@
+# Linux containers need LF line endings; Windows checkouts must not convert them.
+* text=auto eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.webm binary
+*.pt binary
+*.gz binary
+*.zip binary
