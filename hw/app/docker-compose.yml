@@ -1,0 +1,114 @@
+# CoolerCheck · hw-19a-c1ox9l · เครื่องเรา (DESIGN.md §1 · §6.1)
+#
+#   cp .env.example .env
+#   docker compose up -d --build
+#   curl http://127.0.0.1:3430/api/health   # → 200 {"status":"ok"}
+#
+# service: web (Next.js + Dispatcher ใน process เดียวกัน) · db (PostgreSQL 16)
+#          · nginx (least_conn · API key · failover · ล็อก hw) · mock-ai-0 (:8101) · mock-ai-1 (:8201)
+# ค่าลับทั้งหมดมาจาก .env · ไฟล์นี้มีเฉพาะค่าเริ่มต้นของโหมดจำลอง
+
+x-ai-env: &ai-env
+  AI_API_KEY: ${AI_API_KEY:-mock-key-change-me}
+  STUDENT_TAG: ${STUDENT_TAG:-hw-19a-c1ox9l}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: coolercheck
+      POSTGRES_USER: coolercheck
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coolercheck-local}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+    ports:
+      - "${WEB_PORT:-3430}:3000"
+    environment:
+      <<: *ai-env
+      DATABASE_URL: postgresql://coolercheck:${POSTGRES_PASSWORD:-coolercheck-local}@db:5432/coolercheck
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      CONF_THRESHOLD: ${CONF_THRESHOLD:-}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-0}
+      TEST_KEY: ${TEST_KEY:-}
+      BUG_MODE: ${BUG_MODE:-0}
+      DISPATCH_WORKERS: ${DISPATCH_WORKERS:-4}
+      # POST /api/test/reset ล้างตัวนับ fail2 ของ mock (ไม่ผ่าน NGINX)
+      MOCK_AI_URLS: http://mock-ai-0:8101,http://mock-ai-1:8201
+      SESSION_SECRET: ${SESSION_SECRET:-coolercheck-dev-session-secret}
+      SEED_PASSWORD: ${SEED_PASSWORD:-Hw-test-pass}
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
+      TZ: Asia/Bangkok
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  nginx:
+    build: ./nginx
+    environment:
+      <<: *ai-env
+    volumes:
+      # ล็อก hw → hw/app/logs/nginx_access.log (DESIGN §3 · §6.1)
+      - ./logs:/var/log/hw
+    expose:
+      - "8080"
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      <<: *ai-env
+      PORT: "8101"
+      SERVER_NAME: mock-ai-0
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STATE_DIR: /state
+    volumes:
+      - mock-state:/state
+    expose:
+      - "8101"
+    restart: unless-stopped
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      <<: *ai-env
+      PORT: "8201"
+      SERVER_NAME: mock-ai-1
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STATE_DIR: /state
+    volumes:
+      - mock-state:/state
+    expose:
+      - "8201"
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  # ตัวนับ fail2 ใช้ร่วมกันทั้ง mock-ai-0 และ mock-ai-1 (DESIGN §6.3)
+  mock-state:

@@ -1,0 +1,13 @@
+.env
+node_modules/
+.next/
+__pycache__/
+logs/*.log
+# B14: ผลทดสอบและไฟล์ชั่วคราวของ smoke test
+test/fixtures/out/
+test/node_modules/
+test/test-results/
+test/playwright-report/
+.fresh-clone/
+*.tsbuildinfo
+test/.venv/

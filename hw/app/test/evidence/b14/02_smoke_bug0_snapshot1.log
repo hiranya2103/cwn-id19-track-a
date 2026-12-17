@@ -1,0 +1,45 @@
+npm notice run npx
+npm notice run 'playwright' test smoke.spec.ts
+
+Running 17 tests using 1 worker
+
+  [V1] cooler.jpg → OK seq 1 attempts 1 upstream 172.18.0.4:8101
+  ✓   1 smoke.spec.ts:337:1 › V1 · เปิดระบบ · health · ล็อกอิน 4 บัญชี · รหัสผิด · cooler.jpg → OK (6.5s)
+  [V2] a3_f3_s3.jpg → ALERT · a4_f3_s3.jpg → WARN · a5_f3_s3.jpg → WARN · a7_f6_s6.jpg → WARN · a8_f6_s6.jpg → OK · a9_f6_s6.jpg → OK
+  ✓   2 smoke.spec.ts:443:3 › V2 · R1 สต็อกรวม · เส้น T 10 และ T 20 (3.1s)
+  [V3] a12_f12_s0.jpg → ALERT · a12_f12_s1.jpg → WARN · a12_f12_s2.jpg → WARN
+  ✓   3 smoke.spec.ts:443:3 › V3 · R2 ยี่ห้อหมด · N 0/1/2 (2.6s)
+  [V4] a12_f12_s2.jpg → WARN · a12_f12_s3.jpg → OK · a12_f12_s4.jpg → OK
+  ✓   4 smoke.spec.ts:443:3 › V4 · R3 ยี่ห้อใกล้หมด · N 2/3/4 (2.4s)
+  [V5] a20_f18_s6.jpg → OK · a20_f19_s6.jpg → OK · a20_f20_s6.jpg → INVALID · a0_f0_s0.jpg → INVALID · a1_f0_s0.jpg → ALERT · a1_f1_s0.jpg → ALERT
+  ✓   5 smoke.spec.ts:443:3 › V5 · R4 ภาพใช้ไม่ได้ · เส้น T 45 และ T 0 (2.9s)
+  [V6] a0_f0_s0_pri.jpg → INVALID · a30_f15_s1.jpg → INVALID · a3_f3_s3_pri.jpg → ALERT · a12_f12_s1.jpg → WARN · a9_f7_s5_a.jpg → OK · cooler.jpg → OK
+  ✓   6 smoke.spec.ts:443:3 › V6 · G7 ลำดับความสำคัญ · ชื่อไฟล์จำลอง (3.8s)
+  [V7] 0 → 400 · 31 → 400 (0 แถว) · 1 → 201 · 29 → 201 · 30 → 201 เสร็จครบใน 4.8 s · 5,242,879 → 201 · 5,242,880 → 201 · 5,242,881+2 → 400 · txt+1 → 400 · png → 201 OK
+  ✓   7 smoke.spec.ts:458:1 › V7 · G1 ชุด 0/1/29/30/31 · G2 ขนาดพอดี/เกิน · ไฟล์ไม่ใช่ภาพ (14.0s)
+  [V8] ด่วน 4 → 201 · ด่วน 5 → 201 · ด่วน 6 → 400 (0 แถว) · data-urgent true 9 แถว · ปกติ false
+  ✓   8 smoke.spec.ts:500:1 › V8 · G3 ชุดด่วน 4/5/6 · data-urgent (3.3s)
+  [V9] ปกติ 10 + ด่วน 5 + ด่วน 5 → UUUUNUUUUNUUNNNNNNNN (ด่วนติดกันสูงสุด 4) · ด่วนล้วน 10 → UUUUUUUUUU
+  ✓   9 smoke.spec.ts:523:1 › V9 · G4 ด่วนติดกัน ≤ 4 ขณะมีปกติรอ · ไม่มีปกติรอ → ติดกันได้ (7.3s)
+  [V10] a8_f8_s8_fail2.jpg OK/3 · a8_f8_s8_poison.jpg ERROR/3 · a8_f8_s8_ok.jpg OK/1
+  ✓  10 smoke.spec.ts:560:1 › V10 · G5 fail2 → OK ครั้งที่ 3 · poison → ERROR 3 ครั้ง · ok → 1 ครั้ง (4.4s)
+  [V11] P 199 + 1 → 201 · telemetry-pending 200 · +1 → 429 Retry-After 60 · +9 → 429 Retry-After 120 · ด่วน 5 → 201
+  ✓  11 smoke.spec.ts:575:1 › V11 · G6 P+n 200 รับ · 201 → 429 Retry-After 60 · 209 → 120 · ชุดด่วนยังรับ (8.0s)
+  [V12] 9 ตัว → 400 · "␠␠9␠␠" → 400 · 10 ตัว → 200 (WARN→OK original WARN) · 11 ตัว → 200 (ALERT→WARN) · staff1/admin1 → 403
+  ✓  12 smoke.spec.ts:604:1 › V12 · G8 เหตุผล 9/10/11 ตัว · สถานะเดิมคงอยู่ · staff/admin แก้ไม่ได้ (5.0s)
+  [V13] OK2 WARN1 INVALID1 → 66.7/none · INVALID1 ERROR1 → NA total 2 · CSV 2 แถวตรง report-row · แก้ WARN→OK → 100.0 · OK2 WARN2 → 50.0/red · OK1 WARN6 ALERT1 → 12.5/red · OK3 WARN2 → 60.0/none · OK3/16 → 18.8/red · OK5 WARN3 → 62.5/none
+  ✓  13 smoke.spec.ts:670:1 › V13 · G9 G10 ค่าขอบ · ไม่นับ INVALID/ERROR · เปลี่ยนตามแก้ผล · CSV ตรง report-row (7.6s)
+  [V14] staff2 เห็น U2 เท่านั้น · 7 หน้า → /login · 7 API → 403
+  ✓  14 smoke.spec.ts:745:1 › V14 · G12 สิทธิ์ตามบทบาท (หน้า → /login · API → 403) (6.2s)
+  [V15] 30 รายการเสร็จใน 3.4 s · 172.18.0.3:8201=15 up · 172.18.0.4:8101=15 up · ล็อก 30 บรรทัด
+  ✓  15 smoke.spec.ts:793:1 › V15 · ชุด 30 → upstream-row 2 แถว data-count > 0 · ล็อกมี 2 upstream (5.1s)
+  [V16] 20 รายการ OK ทั้งหมดใน 3.2 s · 172.18.0.3:8201=0 down · 172.18.0.4:8101=20 up
+  ✓  16 smoke.spec.ts:834:1 › V16 · stop mock-ai-1 → ชุด 20 ไม่มี ERROR · upstream mock-ai-1 down (18.6s)
+  [V17] BUG_MODE=1 ตก 3 กติกา: R1 R4 G6 · R1: a8_f6_s6.jpg ได้ WARN/1 คาด OK · R4: a20_f19_s6.jpg ได้ INVALID/1 คาด OK · G6: P+n=201 ได้ 201 Retry-After null คาด 429/60
+  ✓  17 smoke.spec.ts:949:1 › V17 · BUG_MODE=1 → ชุดเดียวกันตก ≥ 3 กติกา (R1–R4 · G3–G6) (16.5s)
+
+  17 passed (2.1m)
+
+real	2m12.511s
+user	0m32.266s
+sys	0m16.773s

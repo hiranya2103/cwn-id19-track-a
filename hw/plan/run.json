@@ -1,0 +1,22 @@
+{
+ "history": [
+  {
+   "run_id": "cwn19a-20261216-155917",
+   "started": "2026-12-16T15:59:17+07:00",
+   "detach": true,
+   "accounts": [
+    "cyolo1",
+    "cyolo2",
+    "cyolo3",
+    "cyolo4",
+    "cyolo5",
+    "yolo1",
+    "yolo2",
+    "yolo3",
+    "yolo4",
+    "yolo5"
+   ]
+  }
+ ],
+ "run_id": "cwn19a-20261216-155917"
+}

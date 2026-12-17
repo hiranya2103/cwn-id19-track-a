@@ -1,0 +1,10 @@
+start 2026-12-17T16:44:55+07:00 in /workspace/plans/cwn19a/app/.fresh-clone/app
+ Image app-mock-ai-0 Built 
+ Image app-mock-ai-1 Built 
+ Image app-nginx Built 
+ Image app-web Built 
+ Container app-db-1 Healthy 
+ Container app-web-1 Starting 
+ Container app-web-1 Started 
+compose up returned after 76.15 s
+health 200 {"status":"ok"} after 77.119 s · end 2026-12-17T16:46:12+07:00

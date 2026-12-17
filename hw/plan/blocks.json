@@ -1,0 +1,203 @@
+{
+ "name": "cwn19a",
+ "goal": "สร้างระบบ CoolerCheck (การบ้าน CWN ข้อ 10 · แทร็ก A · ป้ายเครื่อง hw-19a-c1ox9l) ให้ครบตามเอกสาร /workspace/cwn-id19-track-a/hw/docs/ (REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · BUGS-SECRET.md) และโจทย์ /workspace/_ref/spec/README.md + /workspace/_ref/spec/problems/10_coolercheck.md · ส่วนเครื่องเรา: Next.js + PostgreSQL + Dispatcher + nginx + mock-ai-0/1 ใน docker compose พอร์ต 3430 เปิดด้วย 3 คำสั่ง (cp .env.example .env · docker compose up -d --build) และผ่านชุดทดสอบลับ V1–V17 · ส่วนเครื่องเช่า: สคริปต์เทรน YOLO11s · FastAPI micro-batching · NGINX · วัดผลชุดลับ · loadgen · failover · dashboard/timelapse · โค้ดอ้างอิงที่ดัดแปลงได้: /workspace/_ref/sitesafe (เว็บ+serving) · /workspace/_ref/lab1_yolo · /workspace/_ref/lab6_microbatch_lb · กติกาบังคับ: data-testid และ attribute ตรง DESIGN.md §6.4 ทุกตัว · หน้าตาตาม DESIGN.md §6.6 · ไฟล์ .sh/Dockerfile/*.conf เป็น LF · ห้ามมี API key หรือรหัสจริงในไฟล์ใด (ใช้ .env และ <AI_API_KEY>) · ห้ามใช้ Next.js Server Action สำหรับส่งชุด (ใช้ fetch → Route Handler เพื่อให้ได้ HTTP 429 จริง) · ห้ามเปิดหรือคัดลอกภาพชุดวัดผลลับ · ทุกไฟล์อยู่ใต้ app/ ตามโครง hw/app ของโจทย์ (web/ nginx/ mock-ai/ dashboard/ ai/train ai/serve ai/eval ai/loadgen logs/)",
+ "blocks": [
+  {
+   "id": "B01",
+   "title": "โครงโปรเจกต์ + compose + DB schema",
+   "size": "M",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "docker-compose.yml",
+   "detail": "สร้าง docker-compose.yml ที่มี service ชื่อ web · db · nginx · mock-ai-0 · mock-ai-1 (ชื่อตรงตัว) · .env.example ตาม DESIGN.md §6.1 · web/ เป็น Next.js (App Router · output standalone · Dockerfile multi-stage) มี GET /api/health → {\"status\":\"ok\"} หลังเชื่อม DB ได้ · web รัน migration SQL (ตาราง users batches items overrides dispatcher_state upstream_stats ตาม ER ใน DESIGN.md §2.2) และ seed 4 บัญชี (bcrypt ของ Hw-test-pass) ตอนเริ่ม · db มี healthcheck · nginx mount ./logs → hw/app/logs · ทำ placeholder ให้ nginx/ และ mock-ai/ build ผ่าน (บล็อกอื่นจะเติม) · เพิ่ม web/lib/db.ts (pg pool) และ web/lib/auth.ts (session cookie · role · unit)",
+   "done": "docker compose config ผ่าน · web build ผ่าน · migration + seed สร้าง 4 บัญชี · /api/health ตอบ 200 {\"status\":\"ok\"}",
+   "timeout": 2400
+  },
+  {
+   "id": "B02",
+   "title": "กติกาสถานะ R1–R4 · G7 · G9 · G10 · BUG_MODE",
+   "size": "S",
+   "depends_on": [
+    "B01"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 3,
+   "output": "web/lib/rules.ts",
+   "detail": "web/lib/rules.ts: status(cola,fanta,sprite) ตาม REQUIREMENTS.md §2.2 · answerFromRaw(raw) นับกรอบ conf ≥ conf_threshold (coca-cola→cola) · okRate() คำนวณด้วยจำนวนเต็มปัดครึ่งขึ้น 1 ตำแหน่ง · isRed() เกณฑ์ 60.0 · retryAfter(P,n) ของ G6 · ค่าคงที่ G1 G2 G3 G6 G8 · BUG_MODE อ่านที่ไฟล์นี้ไฟล์เดียวตาม BUGS-SECRET.md · web/lib/rules.test.ts ทดสอบทุกแถวของตารางค่าขอบใน TEST-DATA.md ทั้ง BUG_MODE=0 (ผ่านหมด) และ BUG_MODE=1 (ผิดตรง 3 จุดตาม BUGS-SECRET)",
+   "done": "rules.test.ts ผ่านครบทุกค่าขอบใน TEST-DATA.md เมื่อ BUG_MODE=0 และผิดตรง 3 จุดตาม BUGS-SECRET.md เมื่อ BUG_MODE=1",
+   "timeout": 1200
+  },
+  {
+   "id": "B03",
+   "title": "mock-ai 2 ตัว + nginx โหมดจำลอง",
+   "size": "M",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 2,
+   "output": "mock-ai/main.py",
+   "detail": "mock-ai/ FastAPI + Dockerfile: POST /v1/detect (multipart file · Bearer key) ตาม DESIGN.md §3 · ชื่อไฟล์ a<cola>_f<fanta>_s<sprite> (มีข้อความต่อท้ายได้) → boxes จำนวนเท่านั้นต่อคลาส conf 0.9 · ชื่ออื่น = a8_f8_s8 · poison → 500 ทุกครั้ง · fail2 → 500 สองครั้งแรกต่อชื่อไฟล์ (ตัวนับในไฟล์บน volume ร่วม /state ใช้ร่วม 2 ตัว · ล็อกไฟล์) · POST /reset ล้างตัวนับ · หน่วง MOCK_DELAY_MS · GET /health · พอร์ต mock-ai-0=8101 mock-ai-1=8201 · nginx/: Dockerfile + nginx.conf.template (envsubst AI_API_KEY ตอนเริ่ม) least_conn · max_fails=1 fail_timeout=10s · proxy_next_upstream error timeout non_idempotent · log_format hw ตาม DESIGN.md §3 ป้าย hw-19a-c1ox9l · access log → /var/log/hw/nginx_access.log · client_max_body_size 32m · add_header X-Request-Id X-Upstream",
+   "done": "curl ผ่าน nginx :8080/v1/detect ด้วย a9_f7_s5.jpg ได้ 21 boxes + header X-Upstream X-Request-Id · ไม่มี key → 401 · poison → 500 · fail2 สำเร็จครั้งที่ 3 · ล็อกเป็นรูปแบบ hw",
+   "timeout": 2400
+  },
+  {
+   "id": "B04",
+   "title": "ล็อกอิน + รับชุด G1 G2 G3 G6 + API ทดสอบ",
+   "size": "L",
+   "depends_on": [
+    "B01",
+    "B02"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "web/app/api/batches/route.ts",
+   "detail": "POST /api/login · /api/logout · middleware ตรวจสิทธิ์ G12 (หน้า → redirect /login · API → 403) · POST /api/batches ตาม DESIGN.md §4.1: ตรวจ G1 G2 (magic bytes JPG/PNG · ≤ 5,242,880 ไบต์) G3 · ชุดปกติใช้ pg_advisory_xact_lock + นับ P ในธุรกรรมเดียวกับ INSERT · เกิน → 429 + Retry-After · ผิด → 400 {error} ไม่บันทึกอะไร · สำเร็จ 201 {batch_id} · POST /api/test/reset และ /api/test/dispatcher (ENABLE_TEST_API=1 + X-Test-Key) ตาม DESIGN.md §6.3 (reset เรียก mock /reset ด้วย) · GET /api/items (ตามสิทธิ์ ใหม่อยู่บน) · POST /api/items/[id]/override (G8 · เก็บประวัติ) · GET /api/report?date= และ /api/report.csv (G9 G10 G11 Asia/Bangkok) · GET /api/telemetry (G12 admin)",
+   "done": "ชุด 30 รับ 31 ปฏิเสธ · ไฟล์ 5,242,881 ไบต์ปฏิเสธทั้งชุด · ด่วน 6 ปฏิเสธ · P+n=201 ได้ 429 Retry-After 60 · override 9 ตัวอักษรปฏิเสธ · staff2 ไม่เห็น U1 · admin1 ส่งงานไม่ได้",
+   "timeout": 3600
+  },
+  {
+   "id": "B05",
+   "title": "Dispatcher G4 G5 + telemetry",
+   "size": "L",
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "skill": "review",
+   "worker": "yolo",
+   "difficulty": 4,
+   "output": "web/lib/dispatcher.ts",
+   "detail": "worker loop เริ่มตอน server boot (instrumentation.ts) จำนวน DISPATCH_WORKERS=4 · การหยิบตาม DESIGN.md §4.2 (lock แถว dispatcher_state · urgent_streak · FOR UPDATE SKIP LOCKED · seq ครั้งแรก) · paused จาก /api/test/dispatcher · ส่ง POST {AI_BASE_URL}/v1/detect พร้อม Bearer AI_API_KEY · timeout 60s (AbortController) · G5 ตาม §4.3 · บันทึก raw answer model_status status upstream(X-Upstream) request_id(X-Request-Id) · upstream_stats + กติกา up/down ตาม §4.4 · คืนรายการค้าง PROCESSING > 90s ตอนเริ่ม",
+   "done": "หยุด→ปกติ 10 ด่วน 5+5→เปิด ได้ data-seq ไม่มีด่วนติดกันเกิน 4 และด่วนครบก่อนปกติรายการที่ 3 · fail2 attempts 3 ได้ผล · poison ERROR attempts 3 · ชุด 30 เสร็จใน 60 วินาทีและกระจาย 2 upstream",
+   "timeout": 3600
+  },
+  {
+   "id": "B06",
+   "title": "หน้า login · submit · results · แก้ผล",
+   "size": "L",
+   "depends_on": [
+    "B04"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "web/app/results/page.tsx",
+   "detail": "ทำตาม DESIGN.md §6.4 และ §6.6 (สไตล์ SiteSafe ใน /workspace/_ref/sitesafe/app/web · สีหลัก #b91c1c · โลโก้ใช้ web/public/logo.svg ถ้ามี) · /login · /submit (input file multiple · checkbox ด่วน · fetch POST /api/batches · แสดง error และ Retry-After) · /results ตารางเดียวไม่แบ่งหน้า ≥ 300 แถว รีเฟรช 2 วินาที · result-row มี data-item data-unit data-urgent data-status data-original-status data-seq data-attempts data-upstream data-request-id · ปุ่ม override-open เฉพาะผู้ตรวจทาน · modal override-status override-reason override-submit override-error · layout มีแถบบนตามบทบาท และ build-stamp ท้ายทุกหน้า (STUDENT_TAG · AI_MODE · GIT_COMMIT · เวลา UTC · VAST_INSTANCE_ID)",
+   "done": "ทุก data-testid และ attribute ของ login submit results override และ build-stamp มีครบตาม DESIGN.md §6.4 และใช้งานได้ด้วย 4 บัญชีทดสอบ",
+   "timeout": 3600
+  },
+  {
+   "id": "B07",
+   "title": "หน้า report + CSV · telemetry",
+   "size": "M",
+   "depends_on": [
+    "B04"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "web/app/report/page.tsx",
+   "detail": "/report: report-date (เปิดเป็นวันนี้ Asia/Bangkok) · report-row 1 แถวต่อหน่วยงาน attribute data-unit data-ok-rate data-alert data-total data-n-ok data-n-warn data-n-alert data-n-invalid data-n-error · แถวแดงตาม G10 · report-export-csv ดาวน์โหลด /api/report.csv · /telemetry (admin): telemetry-pending · upstream-row (data-upstream data-state data-count) รีเฟรช 2 วินาที · หน้าตาตาม DESIGN.md §6.6",
+   "done": "report-row และ CSV ตรงกันทุกตัวเลข · data-alert red เมื่ออัตรา < 60.0 · telemetry-pending และ upstream-row มีครบ · staff1 เปิด /telemetry ไม่ได้",
+   "timeout": 2400
+  },
+  {
+   "id": "B08",
+   "title": "โลโก้ CoolerCheck (SVG)",
+   "size": "S",
+   "depends_on": [],
+   "skill": "best_of",
+   "difficulty": 2,
+   "output": "web/public/logo.svg",
+   "done": "SVG ถูกต้องเปิดในเบราว์เซอร์ได้ เป็นไอคอนตู้แช่มีขวด 3 สี (แดง ส้ม เขียว) โทนหลักแดง #b91c1c อ่านชัดที่ขนาด 32 px บนพื้นเข้ม",
+   "timeout": 1200,
+   "n": 2,
+   "detail": "ตอบเป็นเนื้อหาไฟล์ SVG ล้วน (เริ่มด้วย <svg และจบด้วย </svg>) ขนาด viewBox 0 0 64 64 ไม่มีข้อความอื่น ไม่มี script ไม่มีภาพภายนอก"
+  },
+  {
+   "id": "B09",
+   "title": "ข้อมูลทดสอบ make_fixtures",
+   "size": "S",
+   "depends_on": [],
+   "skill": "cyolo",
+   "difficulty": 2,
+   "output": "test/fixtures/make_fixtures.py",
+   "detail": "สคริปต์ Python (Pillow) สร้างทุกไฟล์ใน /workspace/cwn-id19-track-a/hw/docs/TEST-DATA.md ลง test/fixtures/out/ (JPG เทา 640×360 · ไฟล์ขนาดพอดี 5,242,879/5,242,880/5,242,881 ไบต์ด้วยการเติมไบต์หลัง FFD9 · PNG · notes.txt · ชุด 30/31 ไฟล์) · มี --check ตรวจขนาดและชื่อ",
+   "done": "python3 make_fixtures.py && python3 make_fixtures.py --check ผ่าน และสร้างไฟล์ครบทุกแถวของ TEST-DATA.md",
+   "timeout": 1200
+  },
+  {
+   "id": "B10",
+   "title": "GPU serving: micro-batch server + NGINX c1 c2 c3",
+   "size": "M",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "ai/serve/server.py",
+   "detail": "ดัดแปลง /workspace/_ref/lab6_microbatch_lb/server.py: POST /v1/detect ตอบ boxes ทุกกรอบ conf ≥ 0.10 (cls เป็นชื่อคลาส · xyxy พิกเซลภาพต้นฉบับ · conf 4 ตำแหน่ง) + conf_threshold + imgsz ตาม DESIGN.md §3 · MAX_BATCH MAX_WAIT_MS MODEL_PATH (best.pt/baseline.pt) · ai/serve/cluster.sh up c1|c2|c3 (c1: 8101 MAX_BATCH=1 · c2: 8101 micro · c3: 8101–8104 GPU0 + 8201–8204 GPU1 · CUDA_VISIBLE_DEVICES ตามกลุ่ม) และ stop-gpu1 · ai/serve/nginx_c1.conf nginx_c2.conf nginx.conf (c3) ตาม DESIGN.md §3 ป้าย hw-19a-c1ox9l · key ผ่าน include /etc/nginx/hw_api_key.conf ที่สร้างจาก env และไม่ commit · log ไป /root/hw/results/serving/",
+   "done": "server.py รันบน CPU ด้วย yolo11s.pt ได้ boxes ตาม schema · cluster.sh up c3 สร้าง 8 process ตามพอร์ต · nginx -t ผ่านทั้ง 3 ไฟล์ · ไม่มี key จริงในไฟล์",
+   "timeout": 2400
+  },
+  {
+   "id": "B11",
+   "title": "สคริปต์เทรน + วัด validation",
+   "size": "L",
+   "depends_on": [],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "ai/train/train.py",
+   "detail": "ดัดแปลง /workspace/_ref/lab1_yolo: ai/train/download.py (Roboflow soda-bottles v4 รูปแบบ YOLO ด้วย ROBOFLOW_API_KEY · ใช้เฉพาะ train/valid · ห้ามใช้ test) · split.json (id+sha256 ของ Training 1,547 · Validation 486) · train.py yolo11s.pt · seed 1606438874 · epochs ≥ 10 · ไม่ใช้ time= · callback เขียน train-log.csv ทุก optimizer step (tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb) และ val-log.csv ทุก epoch · คัดลอก baseline.pt หลังบันทึก epoch ที่ 3 (index 2) · train-config.json model-card.json curves.png data.yaml · ai/train/val_eval.py เลือก conf_threshold จาก validation แล้วเขียน val_predictions.jsonl (schema README · มี truth) ของ baseline และ trained · ไฟล์ผลทั้งหมดเขียนลง ~/hw/results/train/ ขณะรัน",
+   "done": "train.py --dry-run (1 epoch · fraction เล็ก · CPU) เขียนไฟล์ผลครบทุกไฟล์ตาม schema และ val_eval.py คำนวณ status_agreement ได้",
+   "timeout": 3600
+  },
+  {
+   "id": "B12",
+   "title": "วัดชุดลับ · loadgen · failover",
+   "size": "L",
+   "depends_on": [
+    "B10"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "output": "ai/loadgen/loadgen.py",
+   "detail": "ai/eval/hidden_eval.py: ส่งทุกรายการใน manifest.csv ตาม ORDER (sha256 ของ f\"{NONCE}:{id}\") ไป http://127.0.0.1:8080 พร้อมกัน 4 · 1 คำขอต่อรายการ · ไม่ส่งซ้ำ · เขียน baseline_predictions.jsonl / predictions.jsonl ตาม schema · ai/loadgen/loadgen.py: closed-loop · ขั้น N 1,2,4,8,16,32,48,64,96,128,192,256 · warm-up 10 + 60 วินาที · หยุดเมื่อไม่ผ่าน SLO (p95 ≤ 1000 ms · error < 1%) 2 ขั้นติด · ผู้ใช้ u ครั้ง j ใช้ ORDER[(u+j)%len] · บันทึก loadgen_raw.jsonl ทุกคำขอ · ai/loadgen/summarize.py สร้าง summary.json ด้วยนิยาม nearest-rank ของ README · ai/loadgen/failover.py: N_f = max(1, floor(cap_c3×0.5)) 90 วินาที หยุดกลุ่ม GPU1 ที่วินาที 30 (เรียก cluster.sh stop-gpu1) · failover_timeline.json · error 3 ช่วง",
+   "done": "ทดสอบกับ mock ผ่าน nginx ได้ loadgen_raw.jsonl และ summary.json ที่คำนวณซ้ำได้ตรง · hidden_eval.py เขียนครบตาม manifest ทดลอง · failover.py เขียน timeline ครบ",
+   "timeout": 3600
+  },
+  {
+   "id": "B13",
+   "title": "Live dashboard + timelapse + runbook",
+   "size": "M",
+   "depends_on": [
+    "B11",
+    "B12"
+   ],
+   "skill": "yolo",
+   "difficulty": 3,
+   "output": "dashboard/capture.py",
+   "detail": "dashboard/: หน้า HTML 4 ช่องตาม README ขั้นที่ 4 (ซ้ายบน ภาพหน้า Instances ของ Vast.ai ล่าสุด · ขวาบน nvidia-smi 2 ใบทุก ≤ 5 วินาทีผ่าน SSH tunnel · ซ้ายล่าง กราฟ train/val loss + ตัวชี้วัดจาก train-log.csv val-log.csv · ขวาล่าง ความคืบหน้า eval) · capture.py ใช้ Playwright จับทุก 20 วินาที JPEG q70 กว้าง 1280 ≤ 150 KB ฉีด CSS เบลออีเมล ยอดเงิน key แล้ว scp ขึ้น ~/evidence/evidence/live/timelapse/frames/ ทันที · make_mp4.sh ตาม README · ai/RUNBOOK.md ลำดับคำสั่งวันเช่า (recorder ก่อน · echo phase > ~/hw/PHASE ทุกช่วง · teardown kill recorder)",
+   "done": "dashboard เปิดได้ด้วยข้อมูลตัวอย่าง · capture.py จับภาพตามเพดานขนาด · make_mp4.sh ได้ mp4 ≤ 10 MB · RUNBOOK ครบทุกช่วง setup→teardown",
+   "timeout": 2400
+  },
+  {
+   "id": "B14",
+   "title": "รวม + ทดสอบจาก clone ใหม่",
+   "size": "L",
+   "depends_on": [
+    "B02",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B13"
+   ],
+   "skill": "yolo",
+   "difficulty": 4,
+   "exclusive": true,
+   "output": "TEST.md",
+   "detail": "แก้ให้ทุกส่วนทำงานร่วมกัน · ทดสอบจากสำเนาใหม่: cp .env.example .env && docker compose up -d --build แล้วจับเวลาถึง /api/health 200 (ต้อง ≤ 600 วินาที) · เขียน test/smoke.spec.ts (Playwright) ครอบ V1–V17 ตาม DESIGN.md §6.5 โดยใช้ไฟล์จาก test/fixtures · รันทั้ง BUG_MODE=0 (ผ่านหมด) และ BUG_MODE=1 (ไม่ผ่าน ≥ 3 กติกา) · ตรวจ LF และไม่มี secret · TEST.md บันทึกผลจริงทุกข้อ",
+   "done": "TEST.md แสดง health ภายใน 600 วินาที · V1–V17 ของ smoke ผ่านครบเมื่อ BUG_MODE=0 · ไม่ผ่าน ≥ 3 กติกาเมื่อ BUG_MODE=1",
+   "timeout": 3600
+  }
+ ]
+}

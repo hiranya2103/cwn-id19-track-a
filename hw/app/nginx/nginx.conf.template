@@ -1,0 +1,25 @@
+# โหมดจำลอง · ไฟล์เดียวกับฝั่ง GPU เปลี่ยนเฉพาะ upstream (DESIGN §3)
+upstream detect {
+    zone detect 64k;          # ทุก worker เห็น max_fails/fail_timeout ร่วมกัน (V16)
+    least_conn;
+    server mock-ai-0:8101 max_fails=1 fail_timeout=10s;
+    server mock-ai-1:8201 max_fails=1 fail_timeout=10s;
+}
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|${STUDENT_TAG}';
+server {
+    listen 8080;
+    client_max_body_size 32m;
+    access_log /var/log/hw/nginx_access.log hw;
+    error_log  /var/log/hw/nginx_error.log warn;
+    add_header X-Request-Id $request_id always;
+    add_header X-Upstream   $upstream_addr always;
+    location /v1/ {
+        include /etc/nginx/hw_api_key.conf;
+        proxy_pass http://detect;
+        proxy_next_upstream error timeout non_idempotent;
+        proxy_connect_timeout 2s;   # container ที่หยุดอยู่ → ย้ายไป upstream ถัดไปเร็ว (V16)
+        proxy_read_timeout 60s;
+        proxy_set_header X-Request-Id $request_id;
+    }
+    location = /nginx-health { access_log off; return 200 "ok\n"; }
+}

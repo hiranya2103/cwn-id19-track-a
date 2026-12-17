@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>CoolerCheck · Live Training Dashboard</title>
+<meta name="viewport" content="width=1280">
+<style>
+  /* dark surface + text tokens + series steps from the validated dark palette (blue / orange) */
+  :root {
+    color-scheme: dark;
+    --page: #111110; --surface-1: #1a1a19; --surface-2: #232322; --rule: #34342f;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #8f8e85;
+    --series-1: #3987e5; --series-2: #d95926;
+    --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--page);
+    color: var(--text-primary); font: 13px/1.35 "DejaVu Sans", "Segoe UI", system-ui, sans-serif; }
+  .mono { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; }
+  header { height: 40px; display: flex; align-items: center; gap: 18px; padding: 0 14px;
+    border-bottom: 1px solid var(--rule); background: var(--surface-1); }
+  header .title { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  header .kv { color: var(--text-secondary); white-space: nowrap; }
+  header .kv b { color: var(--text-primary); font-weight: 600; }
+  header .clock { margin-left: auto; white-space: nowrap; font-size: 16px; font-weight: 700; letter-spacing: .5px; }
+  .phase { padding: 2px 8px; border-radius: 4px; background: var(--series-1); color: #fff; font-weight: 700; }
+  main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px;
+    padding: 8px; height: 680px; }
+  section { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px;
+    display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  section h2 { margin: 0 0 6px; font-size: 13px; font-weight: 700; display: flex; gap: 8px; align-items: baseline; }
+  section h2 .sub { margin-left: auto; font-weight: 400; color: var(--text-muted); font-size: 11.5px; }
+  .muted { color: var(--text-muted); } .sec { color: var(--text-secondary); }
+  .bad { color: var(--critical); font-weight: 700; } .ok { color: var(--good); font-weight: 700; }
+  /* panel 1 */
+  #vastBox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  #vastImg { max-width: 100%; max-height: 100%; display: none; }
+  /* panel 2 */
+  .gpu { border-top: 1px solid var(--rule); padding: 6px 0 4px; }
+  .gpu:first-of-type { border-top: 0; padding-top: 0; }
+  .gpu .row { display: flex; gap: 10px; align-items: center; margin: 3px 0; }
+  .gpu .lbl { width: 46px; color: var(--text-secondary); }
+  .gpu .val { width: 132px; text-align: right; }
+  .bar { flex: 1; height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 4px; background: var(--series-1); }
+  canvas.spark { width: 100%; height: 64px; display: block; }
+  /* panel 3 */
+  .charts { flex: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; min-height: 0; }
+  .chart { position: relative; display: flex; flex-direction: column; min-height: 0; }
+  .chart .ct { font-size: 11.5px; color: var(--text-secondary); margin-bottom: 2px; display: flex; gap: 10px; }
+  .chart canvas { flex: 1; width: 100%; min-height: 0; }
+  .key { display: inline-flex; align-items: center; gap: 4px; }
+  .key i { display: inline-block; width: 14px; height: 2px; background: var(--series-1); }
+  .key i.v { background: none; border-top: 2px dashed var(--series-2); height: 0; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface-2); border: 1px solid var(--rule);
+    border-radius: 4px; padding: 3px 6px; font-size: 11px; display: none; white-space: nowrap; z-index: 2; }
+  /* panel 4 */
+  .run { padding: 4px 0 8px; border-top: 1px solid var(--rule); }
+  .run:first-of-type { border-top: 0; }
+  .run .head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
+  .run .big { font-size: 22px; font-weight: 700; }
+  .run .bar { height: 16px; flex: none; }
+  .ups { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 5px; font-size: 11.5px; color: var(--text-secondary); }
+  .ups b { color: var(--text-primary); }
+  .stale { outline: 2px solid var(--warning); }
+</style>
+</head>
+<body>
+<header>
+  <span class="title">CoolerCheck · Live Training</span>
+  <span class="kv">tag <b class="mono" id="tag">—</b></span>
+  <span class="kv">nonce <b class="mono" id="nonce">—</b></span>
+  <span class="kv">evidence <b class="mono" id="sha">—</b></span>
+  <span class="kv">phase <span class="phase mono" id="phase">—</span></span>
+  <span class="kv muted" id="src"></span>
+  <span class="clock mono" id="clock">--:--:-- UTC</span>
+</header>
+<main>
+  <section id="p1">
+    <h2>1 · Vast.ai Instances <span class="sub" id="vastAt">no shot yet</span></h2>
+    <div id="vastBox"><img id="vastImg" alt="latest Vast.ai Instances page (email, balance and keys blurred)"><span id="vastNone" class="muted">waiting for capture.py (vast_latest.jpg)</span></div>
+  </section>
+  <section id="p2">
+    <h2>2 · nvidia-smi <span class="sub" id="smiAt">—</span></h2>
+    <div id="gpus" class="muted">waiting for data…</div>
+  </section>
+  <section id="p3">
+    <h2>3 · Training <span class="sub" id="trainSum">—</span></h2>
+    <div class="charts">
+      <div class="chart">
+        <div class="ct"><span>Loss (box+cls+dfl) by step</span>
+          <span class="key"><i></i>train</span><span class="key"><i class="v"></i>val</span></div>
+        <canvas id="cLoss"></canvas><div class="tip" id="tipLoss"></div>
+      </div>
+      <div class="chart">
+        <div class="ct"><span id="metricName">mAP50 (val) by epoch</span></div>
+        <canvas id="cMetric"></canvas><div class="tip" id="tipMetric"></div>
+      </div>
+    </div>
+  </section>
+  <section id="p4">
+    <h2>4 · Eval progress (hidden set via NGINX :8080) <span class="sub" id="evalAt">—</span></h2>
+    <div id="runs" class="muted">waiting for data…</div>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pad = n => String(n).padStart(2, "0");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const hist = {};            // gpu index -> [util, ...] last 60 polls (2 min)
+let last = null;
+
+function tickClock() {
+  const d = new Date();
+  $("clock").textContent = `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ` +
+    `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
+}
+function age(iso) {
+  if (!iso) return null;
+  return Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 1000));
+}
+
+function setupCanvas(c) {
+  const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  c.width = Math.max(1, Math.round(r.width * dpr)); c.height = Math.max(1, Math.round(r.height * dpr));
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [g, r.width, r.height];
+}
+function niceTicks(lo, hi, n) {
+  const span = hi - lo || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || raw;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+// one y-axis per chart (loss chart and metric chart are separate on purpose)
+function plot(canvas, series, opt) {
+  const [g, W, H] = setupCanvas(canvas);
+  const m = {l: 40, r: 8, t: 6, b: 18};
+  g.clearRect(0, 0, W, H);
+  const pts = series.flatMap(s => s.pts);
+  if (!pts.length) {
+    g.fillStyle = css("--text-muted"); g.font = "12px sans-serif"; g.fillText(opt.empty, m.l, H / 2); return null;
+  }
+  let x0 = opt.x0 ?? Math.min(...pts.map(p => p[0])), x1 = opt.x1 ?? Math.max(...pts.map(p => p[0]));
+  let y0 = opt.y0 ?? Math.min(...pts.map(p => p[1])), y1 = opt.y1 ?? Math.max(...pts.map(p => p[1]));
+  if (opt.y0 === undefined) { const padY = (y1 - y0) * 0.08 || 0.05; y0 -= padY; y1 += padY; }
+  if (x1 === x0) x1 = x0 + 1;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  g.font = "10.5px sans-serif"; g.fillStyle = css("--text-muted"); g.strokeStyle = css("--rule"); g.lineWidth = 1;
+  for (const t of niceTicks(y0, y1, 4)) {
+    g.beginPath(); g.moveTo(m.l, Y(t) + .5); g.lineTo(W - m.r, Y(t) + .5); g.stroke();
+    g.textAlign = "right"; g.fillText(opt.yfmt(t), m.l - 4, Y(t) + 3.5);
+  }
+  g.textAlign = "center";
+  for (const t of niceTicks(x0, x1, 5)) g.fillText(opt.xfmt(t), X(t), H - 4);
+  for (const s of series) {
+    if (!s.pts.length) continue;
+    g.strokeStyle = s.color; g.lineWidth = 2; g.setLineDash(s.dash || []); g.lineJoin = "round";
+    g.beginPath(); s.pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1]))); g.stroke();
+    g.setLineDash([]);
+    if (s.marker) for (const p of s.pts) {      // 8px marker with a 2px surface ring
+      g.beginPath(); g.arc(X(p[0]), Y(p[1]), 4, 0, 7); g.fillStyle = s.color; g.fill();
+      g.lineWidth = 2; g.strokeStyle = css("--surface-1"); g.stroke();
+    }
+  }
+  return {X, Y, x0, x1, m, W, H, series};
+}
+function hover(canvas, tip, getGeom, fmt) {
+  canvas.addEventListener("mousemove", ev => {
+    const geo = getGeom(); if (!geo) return;
+    const r = canvas.getBoundingClientRect(), mx = ev.clientX - r.left;
+    let best = null;
+    for (const s of geo.series) for (const p of s.pts) {
+      const d = Math.abs(geo.X(p[0]) - mx); if (!best || d < best.d) best = {d, p, s};
+    }
+    if (!best || best.d > 24) { tip.style.display = "none"; return; }
+    tip.innerHTML = fmt(best); tip.style.display = "block";
+    tip.style.left = Math.min(geo.W - 120, geo.X(best.p[0]) + 8) + "px";
+    tip.style.top = (canvas.offsetTop + Math.max(0, geo.Y(best.p[1]) - 28)) + "px";
+  });
+  canvas.addEventListener("mouseleave", () => tip.style.display = "none");
+}
+let gLoss = null, gMetric = null;
+hover($("cLoss"), $("tipLoss"), () => gLoss, b => `${esc(b.s.name)} · step ${b.p[0]} · loss ${b.p[1].toFixed(4)}`);
+hover($("cMetric"), $("tipMetric"), () => gMetric, b => `epoch ${b.p[0]} · ${b.p[1].toFixed(4)}`);
+
+function renderHeader(s) {
+  $("tag").textContent = s.tag || "—"; $("nonce").textContent = s.nonce || "—";
+  $("sha").textContent = s.evidence_sha || "—"; $("phase").textContent = s.phase || "—";
+  $("src").textContent = s.source === "sample" ? "SAMPLE" : "";
+}
+function renderVast(v) {
+  const img = $("vastImg");
+  if (!v || !v.file) { img.style.display = "none"; $("vastNone").style.display = ""; $("vastAt").textContent = "no shot yet"; return; }
+  if (img.dataset.at !== v.at) { img.src = "/vast_latest.jpg?t=" + encodeURIComponent(v.at); img.dataset.at = v.at; }
+  img.style.display = "block"; $("vastNone").style.display = "none";
+  const a = age(v.at);
+  $("vastAt").innerHTML = `shot ${esc(v.at.slice(11, 19))} UTC · ${a}s ago · blurred: ${esc(v.blurred ?? "?")}`;
+  $("p1").classList.toggle("stale", a > 120);
+}
+function renderGpus(smi) {
+  if (!smi) return;
+  const a = age(smi.at);
+  $("smiAt").innerHTML = `sample ${esc((smi.at || "").slice(11, 19))} UTC · ${a}s ago`;
+  $("p2").classList.toggle("stale", a > 5);
+  if (smi.error && !smi.gpus.length) { $("gpus").innerHTML = `<span class="bad">nvidia-smi: ${esc(smi.error)}</span>`; return; }
+  let html = "";
+  for (const gp of smi.gpus) {
+    (hist[gp.index] ||= []).push(gp.util ?? 0); if (hist[gp.index].length > 60) hist[gp.index].shift();
+    const memPct = gp.mem_total ? 100 * gp.mem_used / gp.mem_total : 0;
+    html += `<div class="gpu">
+      <div class="row"><b>GPU ${gp.index}</b><span class="sec">${esc(gp.name)}</span>
+        <span class="muted mono">…${esc(gp.uuid)}</span>
+        <span style="margin-left:auto" class="sec">${gp.power ?? "?"} W · ${gp.temp ?? "?"} °C</span></div>
+      <div class="row"><span class="lbl">util</span><div class="bar"><i style="width:${gp.util ?? 0}%"></i></div>
+        <span class="val mono">${gp.util ?? "?"} %</span></div>
+      <div class="row"><span class="lbl">mem</span><div class="bar"><i style="width:${memPct.toFixed(1)}%"></i></div>
+        <span class="val mono">${(gp.mem_used / 1024).toFixed(1)} / ${(gp.mem_total / 1024).toFixed(1)} GiB</span></div>
+      <canvas class="spark" id="spark${gp.index}"></canvas></div>`;
+  }
+  $("gpus").className = ""; $("gpus").innerHTML = html || `<span class="bad">no GPU reported</span>`;
+  for (const gp of smi.gpus) {
+    const c = $("spark" + gp.index), [g, W, H] = setupCanvas(c), h = hist[gp.index];
+    g.fillStyle = css("--text-muted"); g.font = "10px sans-serif"; g.fillText("util · last 2 min", 0, 9);
+    g.strokeStyle = css("--series-1"); g.lineWidth = 2; g.beginPath();
+    h.forEach((u, i) => { const x = W - (h.length - 1 - i) * (W / 59), y = H - 2 - u / 100 * (H - 14);
+      i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  }
+}
+function renderTrain(t) {
+  if (!t) return;
+  const tr = t.train || [], va = t.val || [];
+  const lastT = tr[tr.length - 1], lastV = va[va.length - 1];
+  const best = va.reduce((b, v) => (v[3] != null && (!b || v[3] > b[3])) ? v : b, null);
+  $("trainSum").innerHTML = lastT
+    ? `epoch ${lastT[2] ?? "?"}${t.epochs ? "/" + t.epochs : ""} · step ${lastT[0]} · train ${lastT[1].toFixed(4)}` +
+      (lastV ? ` · val ${lastV[2]?.toFixed(4)}` : "") + (best ? ` · best mAP50 ${best[3].toFixed(4)} (ep ${best[1]})` : "")
+    : "train-log.csv empty";
+  $("metricName").textContent = (t.metric_name || "metric") + " by epoch";
+  gLoss = plot($("cLoss"), [
+    {name: "train", color: css("--series-1"), pts: tr.map(r => [r[0], r[1]])},
+    {name: "val", color: css("--series-2"), dash: [5, 4], marker: true, pts: va.filter(v => v[2] != null).map(v => [v[0], v[2]])},
+  ], {x0: 0, xfmt: v => v >= 1000 ? (v / 1000) + "k" : v, yfmt: v => v.toFixed(2), empty: "waiting for train-log.csv"});
+  gMetric = plot($("cMetric"), [
+    {name: "mAP50", color: css("--series-1"), marker: true, pts: va.filter(v => v[3] != null).map(v => [v[1], v[3]])},
+  ], {x0: 0, x1: Math.max(t.epochs || 1, ...va.map(v => v[1])), y0: 0, y1: 1, xfmt: v => Number.isInteger(v) ? v : "",
+      yfmt: v => v.toFixed(1), empty: "waiting for val-log.csv"});
+}
+function renderEval(e) {
+  if (!e) return;
+  let html = "";
+  for (const r of e.runs) {
+    const pct = e.total ? Math.min(100, 100 * r.done / e.total) : 0;
+    const ups = Object.entries(r.upstreams || {}).map(([u, n]) => `<span>${esc(u)} <b>${n}</b></span>`).join("");
+    html += `<div class="run"><div class="head"><b>${esc(r.label)}</b><span class="muted mono">${esc(r.name)}</span>
+      <span style="margin-left:auto" class="big mono">${r.done} / ${e.total || "?"}</span>
+      <span class="${r.errors ? "bad" : "ok"}">${r.errors ? "✖" : "✔"} errors ${r.errors}</span></div>
+      <div class="bar"><i style="width:${pct.toFixed(1)}%;background:${r.label === "baseline" ? "var(--series-1)" : "var(--series-2)"}"></i></div>
+      <div class="ups">${r.exists ? (ups ? "answers per upstream: " + ups : "no answer yet") : "file not started"}</div></div>`;
+  }
+  $("runs").className = ""; $("runs").innerHTML = html;
+  $("evalAt").textContent = e.total ? `${e.total} ids in manifest.csv` : "manifest.csv not found";
+}
+async function poll() {
+  try {
+    const r = await fetch("/state", {cache: "no-store"}); const s = await r.json(); last = s;
+    renderHeader(s); renderVast(s.vast);
+    if (s.error) { $("src").innerHTML = `<span class="bad">${esc(s.error)}</span>`; ["p2","p3","p4"].forEach(p => $(p).classList.add("stale")); }
+    else { renderGpus(s.smi); renderTrain(s.train); renderEval(s.eval); }
+    document.body.dataset.ready = "1";
+  } catch (err) {
+    $("src").innerHTML = `<span class="bad">dashboard server unreachable</span>`;
+  }
+}
+tickClock(); setInterval(tickClock, 250);
+poll(); setInterval(poll, 2000);
+addEventListener("resize", () => last && !last.error && renderTrain(last.train));
+</script>
+</body>
+</html>

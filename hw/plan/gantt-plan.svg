@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="700" viewBox="0 0 1500 700" font-family="Sarabun, Loma, Garuda, 'Noto Sans Thai', Tahoma, 'Noto Color Emoji', sans-serif">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9a9a9a"/></marker><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e8590c"/></marker></defs>
+<rect width="1500" height="700" fill="#ffffff"/>
+<rect width="1500" height="64" fill="#1e3a5f"/>
+<text x="30" y="42" font-size="26" font-weight="700" fill="#fff">Gantt แผน · cwn19a</text>
+<text x="30" y="88" font-size="16" fill="#555">แถว = บัญชี · แท่ง = บล็อก (สีตามสกิล) · เวลา = โทเคนประเมิน ÷ ความเร็ว CLI × k · KC-QUEST · MAX_AGENTS=6</text>
+<line x1="200.0" y1="104" x2="200.0" y2="550" stroke="#eee"/><text x="200.0" y="570" font-size="13" text-anchor="middle" fill="#777">0</text>
+<line x1="317.92452830188677" y1="104" x2="317.92452830188677" y2="550" stroke="#eee"/><text x="317.92452830188677" y="570" font-size="13" text-anchor="middle" fill="#777">10</text>
+<line x1="435.8490566037736" y1="104" x2="435.8490566037736" y2="550" stroke="#eee"/><text x="435.8490566037736" y="570" font-size="13" text-anchor="middle" fill="#777">20</text>
+<line x1="553.7735849056604" y1="104" x2="553.7735849056604" y2="550" stroke="#eee"/><text x="553.7735849056604" y="570" font-size="13" text-anchor="middle" fill="#777">30</text>
+<line x1="671.6981132075472" y1="104" x2="671.6981132075472" y2="550" stroke="#eee"/><text x="671.6981132075472" y="570" font-size="13" text-anchor="middle" fill="#777">40</text>
+<line x1="789.622641509434" y1="104" x2="789.622641509434" y2="550" stroke="#eee"/><text x="789.622641509434" y="570" font-size="13" text-anchor="middle" fill="#777">50</text>
+<line x1="907.5471698113208" y1="104" x2="907.5471698113208" y2="550" stroke="#eee"/><text x="907.5471698113208" y="570" font-size="13" text-anchor="middle" fill="#777">60</text>
+<line x1="1025.4716981132076" y1="104" x2="1025.4716981132076" y2="550" stroke="#eee"/><text x="1025.4716981132076" y="570" font-size="13" text-anchor="middle" fill="#777">70</text>
+<line x1="1143.3962264150944" y1="104" x2="1143.3962264150944" y2="550" stroke="#eee"/><text x="1143.3962264150944" y="570" font-size="13" text-anchor="middle" fill="#777">80</text>
+<line x1="1261.3207547169811" y1="104" x2="1261.3207547169811" y2="550" stroke="#eee"/><text x="1261.3207547169811" y="570" font-size="13" text-anchor="middle" fill="#777">90</text>
+<line x1="1379.245283018868" y1="104" x2="1379.245283018868" y2="550" stroke="#eee"/><text x="1379.245283018868" y="570" font-size="13" text-anchor="middle" fill="#777">100</text>
+<text x="825.0" y="592" font-size="14" text-anchor="middle" fill="#555">นาที</text>
+<rect x="30" y="110" width="1440" height="44" fill="#fff"/>
+<text x="190" y="138" font-size="16" text-anchor="end" fill="#333">cyolo1</text>
+<rect x="30" y="154" width="1440" height="44" fill="#fafafa"/>
+<text x="190" y="182" font-size="16" text-anchor="end" fill="#333">cyolo2</text>
+<rect x="30" y="198" width="1440" height="44" fill="#fff"/>
+<text x="190" y="226" font-size="16" text-anchor="end" fill="#333">cyolo3</text>
+<rect x="30" y="242" width="1440" height="44" fill="#fafafa"/>
+<text x="190" y="270" font-size="16" text-anchor="end" fill="#333">cyolo4</text>
+<rect x="30" y="286" width="1440" height="44" fill="#fff"/>
+<text x="190" y="314" font-size="16" text-anchor="end" fill="#333">cyolo5</text>
+<rect x="30" y="330" width="1440" height="44" fill="#fafafa"/>
+<text x="190" y="358" font-size="16" text-anchor="end" fill="#333">yolo1</text>
+<rect x="30" y="374" width="1440" height="44" fill="#fff"/>
+<text x="190" y="402" font-size="16" text-anchor="end" fill="#333">yolo2</text>
+<rect x="30" y="418" width="1440" height="44" fill="#fafafa"/>
+<text x="190" y="446" font-size="16" text-anchor="end" fill="#333">yolo3</text>
+<rect x="30" y="462" width="1440" height="44" fill="#fff"/>
+<text x="190" y="490" font-size="16" text-anchor="end" fill="#333">yolo4</text>
+<rect x="30" y="506" width="1440" height="44" fill="#fafafa"/>
+<text x="190" y="534" font-size="16" text-anchor="end" fill="#333">yolo5</text>
+<rect x="200.0" y="336" width="145.4056603773585" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="#e8590c" stroke-width="3.5"/>
+<text x="272.70283018867923" y="358" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B01</text>
+<rect x="200.0" y="380" width="145.4056603773585" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="272.70283018867923" y="402" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B10</text>
+<rect x="200.0" y="424" width="292.811320754717" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="346.40566037735846" y="446" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B11</text>
+<rect x="200.0" y="468" width="145.4056603773585" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="272.70283018867923" y="490" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B03</text>
+<rect x="200.0" y="116" width="86.4433962264151" height="32" rx="5" fill="#059669" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="243.22169811320754" y="138" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B09</text>
+<rect x="347.40566037735846" y="512" width="83.49528301886791" height="32" rx="5" fill="#2563eb" fill-opacity="0.9" stroke="#e8590c" stroke-width="3.5"/>
+<text x="389.1533018867924" y="534" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B02</text>
+<rect x="347.40566037735846" y="160" width="83.49528301886791" height="32" rx="5" fill="#2563eb" fill-opacity="0.9" stroke="#e8590c" stroke-width="3.5"/>
+<text x="389.1533018867924" y="182" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B02·ตรวจ</text>
+<rect x="347.40566037735846" y="336" width="292.811320754717" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="493.8113207547169" y="358" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B12</text>
+<rect x="432.90094339622635" y="512" width="292.811320754717" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="#e8590c" stroke-width="3.5"/>
+<text x="579.3066037735848" y="534" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B04</text>
+<rect x="432.90094339622635" y="160" width="112.97641509433963" height="32" rx="5" fill="#0891b2" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="489.38915094339615" y="182" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B08·ตอบ</text>
+<rect x="432.90094339622635" y="204" width="112.97641509433963" height="32" rx="5" fill="#0891b2" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="489.38915094339615" y="226" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B08·ตอบ</text>
+<rect x="432.90094339622635" y="248" width="112.97641509433963" height="32" rx="5" fill="#0891b2" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="489.38915094339615" y="270" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B08·ตัดสิน</text>
+<rect x="642.2169811320755" y="380" width="145.4056603773584" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="714.9198113207547" y="402" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B13</text>
+<rect x="727.7122641509433" y="468" width="425.47641509433953" height="32" rx="5" fill="#2563eb" fill-opacity="0.9" stroke="#e8590c" stroke-width="3.5"/>
+<text x="940.450471698113" y="490" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B05</text>
+<rect x="727.7122641509433" y="292" width="425.47641509433953" height="32" rx="5" fill="#2563eb" fill-opacity="0.9" stroke="#e8590c" stroke-width="3.5"/>
+<text x="940.450471698113" y="314" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B05·ตรวจ</text>
+<rect x="727.7122641509433" y="424" width="292.8113207547169" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="874.1179245283017" y="446" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B06</text>
+<rect x="727.7122641509433" y="512" width="145.40566037735857" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="none" stroke-width="3.5"/>
+<text x="800.4150943396226" y="534" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B07</text>
+<rect x="1155.1886792452829" y="380" width="292.81132075471714" height="32" rx="5" fill="#7c3aed" fill-opacity="0.9" stroke="#e8590c" stroke-width="3.5"/>
+<text x="1301.5943396226414" y="402" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">B14</text>
+<polyline points="353.40566037735846,176.0 353.40566037735846,528.0" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="353.40566037735846" cy="176.0" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="353.40566037735846" cy="528.0" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+<polyline points="438.90094339622635,176.0 438.90094339622635,220.0 438.90094339622635,264.0" fill="none" stroke="#0891b2" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="438.90094339622635" cy="176.0" r="4.5" fill="#fff" stroke="#0891b2" stroke-width="2.5"/>
+<circle cx="438.90094339622635" cy="220.0" r="4.5" fill="#fff" stroke="#0891b2" stroke-width="2.5"/>
+<circle cx="438.90094339622635" cy="264.0" r="4.5" fill="#fff" stroke="#0891b2" stroke-width="2.5"/>
+<polyline points="733.7122641509433,308.0 733.7122641509433,484.0" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="733.7122641509433" cy="308.0" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="733.7122641509433" cy="484.0" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+<rect x="30" y="621" width="24" height="24" rx="6" fill="#7c3aed"/><text x="42" y="639" font-size="14" text-anchor="middle">🧠</text><text x="62" y="638" font-size="16" fill="#333">yolo · Claude 1 บัญชี</text>
+<rect x="265" y="621" width="24" height="24" rx="6" fill="#059669"/><text x="277" y="639" font-size="14" text-anchor="middle">⚙️</text><text x="297" y="638" font-size="16" fill="#333">cyolo · Codex 1 บัญชี</text>
+<rect x="500" y="621" width="24" height="24" rx="6" fill="#2563eb"/><text x="512" y="639" font-size="14" text-anchor="middle">🔍</text><text x="532" y="638" font-size="16" fill="#333">review · ผู้ทำ + ผู้ตรวจคนละ CLI</text>
+<rect x="834" y="621" width="24" height="24" rx="6" fill="#0891b2"/><text x="846" y="639" font-size="14" text-anchor="middle">🏆</text><text x="866" y="638" font-size="16" fill="#333">best_of · N ตัวเลือก + ผู้ตัดสิน</text>
+<text x="1168" y="638" font-size="16" fill="#e8590c" font-weight="700">▭ ขอบส้ม = สายวิกฤต</text>
+<text x="1470" y="608"font-size="15" text-anchor="end" fill="#555">รวม ≈ 106.0 นาที · เส้นประ = บล็อกเดียวกันที่ใช้หลายบัญชี</text>
+</svg>

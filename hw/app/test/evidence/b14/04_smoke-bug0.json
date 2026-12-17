@@ -1,0 +1,937 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/cwn19a/app/.fresh-clone/app/test/node_modules/.bin/playwright",
+      "test",
+      "smoke.spec.ts"
+    ],
+    "configFile": "/workspace/plans/cwn19a/app/.fresh-clone/app/test/playwright.config.ts",
+    "rootDir": "/workspace/plans/cwn19a/app/.fresh-clone/app/test",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/cwn19a/app/.fresh-clone/app/test/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/cwn19a/app/.fresh-clone/app/test",
+        "testIgnore": [],
+        "testMatch": [
+          "smoke.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/cwn19a/app/.fresh-clone/app/test/test-results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/cwn19a/app/.fresh-clone/app/test",
+        "snapshotDir": "/workspace/plans/cwn19a/app/.fresh-clone/app/test",
+        "testIgnore": [],
+        "testMatch": [
+          "smoke.spec.ts"
+        ],
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "headless": true,
+          "viewport": {
+            "width": 1400,
+            "height": 900
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "acceptDownloads": true
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/smoke-bug0.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0-alpha-2026-11-09",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "smoke.spec.ts",
+      "file": "smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V1 · เปิดระบบ · health · ล็อกอิน 4 บัญชี · รหัสผิด · cooler.jpg → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V1",
+                  "description": "cooler.jpg → OK seq 1 attempts 1 upstream 172.18.0.4:8101"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4952,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V1] cooler.jpg → OK seq 1 attempts 1 upstream 172.18.0.4:8101\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:40:32.618Z",
+                  "annotations": [
+                    {
+                      "type": "V1",
+                      "description": "cooler.jpg → OK seq 1 attempts 1 upstream 172.18.0.4:8101"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-dcdc6abe68171625fc91",
+          "file": "smoke.spec.ts",
+          "line": 337,
+          "column": 1
+        },
+        {
+          "title": "V2 · R1 สต็อกรวม · เส้น T 10 และ T 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V2",
+                  "description": "a3_f3_s3.jpg → ALERT · a4_f3_s3.jpg → WARN · a5_f3_s3.jpg → WARN · a7_f6_s6.jpg → WARN · a8_f6_s6.jpg → OK · a9_f6_s6.jpg → OK"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2841,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V2] a3_f3_s3.jpg → ALERT · a4_f3_s3.jpg → WARN · a5_f3_s3.jpg → WARN · a7_f6_s6.jpg → WARN · a8_f6_s6.jpg → OK · a9_f6_s6.jpg → OK\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:40:38.120Z",
+                  "annotations": [
+                    {
+                      "type": "V2",
+                      "description": "a3_f3_s3.jpg → ALERT · a4_f3_s3.jpg → WARN · a5_f3_s3.jpg → WARN · a7_f6_s6.jpg → WARN · a8_f6_s6.jpg → OK · a9_f6_s6.jpg → OK"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-ccc6c02a02850f622fd2",
+          "file": "smoke.spec.ts",
+          "line": 443,
+          "column": 3
+        },
+        {
+          "title": "V3 · R2 ยี่ห้อหมด · N 0/1/2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V3",
+                  "description": "a12_f12_s0.jpg → ALERT · a12_f12_s1.jpg → WARN · a12_f12_s2.jpg → WARN"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2208,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V3] a12_f12_s0.jpg → ALERT · a12_f12_s1.jpg → WARN · a12_f12_s2.jpg → WARN\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:40:40.993Z",
+                  "annotations": [
+                    {
+                      "type": "V3",
+                      "description": "a12_f12_s0.jpg → ALERT · a12_f12_s1.jpg → WARN · a12_f12_s2.jpg → WARN"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-c31f512be6f4d1ff4fbc",
+          "file": "smoke.spec.ts",
+          "line": 443,
+          "column": 3
+        },
+        {
+          "title": "V4 · R3 ยี่ห้อใกล้หมด · N 2/3/4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V4",
+                  "description": "a12_f12_s2.jpg → WARN · a12_f12_s3.jpg → OK · a12_f12_s4.jpg → OK"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2440,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V4] a12_f12_s2.jpg → WARN · a12_f12_s3.jpg → OK · a12_f12_s4.jpg → OK\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:40:43.239Z",
+                  "annotations": [
+                    {
+                      "type": "V4",
+                      "description": "a12_f12_s2.jpg → WARN · a12_f12_s3.jpg → OK · a12_f12_s4.jpg → OK"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-e7f322f0a50df868d0e9",
+          "file": "smoke.spec.ts",
+          "line": 443,
+          "column": 3
+        },
+        {
+          "title": "V5 · R4 ภาพใช้ไม่ได้ · เส้น T 45 และ T 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V5",
+                  "description": "a20_f18_s6.jpg → OK · a20_f19_s6.jpg → OK · a20_f20_s6.jpg → INVALID · a0_f0_s0.jpg → INVALID · a1_f0_s0.jpg → ALERT · a1_f1_s0.jpg → ALERT"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2924,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V5] a20_f18_s6.jpg → OK · a20_f19_s6.jpg → OK · a20_f20_s6.jpg → INVALID · a0_f0_s0.jpg → INVALID · a1_f0_s0.jpg → ALERT · a1_f1_s0.jpg → ALERT\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:40:45.722Z",
+                  "annotations": [
+                    {
+                      "type": "V5",
+                      "description": "a20_f18_s6.jpg → OK · a20_f19_s6.jpg → OK · a20_f20_s6.jpg → INVALID · a0_f0_s0.jpg → INVALID · a1_f0_s0.jpg → ALERT · a1_f1_s0.jpg → ALERT"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-a34ab4d4dcd1aad26a51",
+          "file": "smoke.spec.ts",
+          "line": 443,
+          "column": 3
+        },
+        {
+          "title": "V6 · G7 ลำดับความสำคัญ · ชื่อไฟล์จำลอง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V6",
+                  "description": "a0_f0_s0_pri.jpg → INVALID · a30_f15_s1.jpg → INVALID · a3_f3_s3_pri.jpg → ALERT · a12_f12_s1.jpg → WARN · a9_f7_s5_a.jpg → OK · cooler.jpg → OK"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2893,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V6] a0_f0_s0_pri.jpg → INVALID · a30_f15_s1.jpg → INVALID · a3_f3_s3_pri.jpg → ALERT · a12_f12_s1.jpg → WARN · a9_f7_s5_a.jpg → OK · cooler.jpg → OK\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:40:48.677Z",
+                  "annotations": [
+                    {
+                      "type": "V6",
+                      "description": "a0_f0_s0_pri.jpg → INVALID · a30_f15_s1.jpg → INVALID · a3_f3_s3_pri.jpg → ALERT · a12_f12_s1.jpg → WARN · a9_f7_s5_a.jpg → OK · cooler.jpg → OK"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-732e59027a2cbfa514fc",
+          "file": "smoke.spec.ts",
+          "line": 443,
+          "column": 3
+        },
+        {
+          "title": "V7 · G1 ชุด 0/1/29/30/31 · G2 ขนาดพอดี/เกิน · ไฟล์ไม่ใช่ภาพ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V7",
+                  "description": "0 → 400 · 31 → 400 (0 แถว) · 1 → 201 · 29 → 201 · 30 → 201 เสร็จครบใน 3.4 s · 5,242,879 → 201 · 5,242,880 → 201 · 5,242,881+2 → 400 · txt+1 → 400 · png → 201 OK"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10053,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V7] 0 → 400 · 31 → 400 (0 แถว) · 1 → 201 · 29 → 201 · 30 → 201 เสร็จครบใน 3.4 s · 5,242,879 → 201 · 5,242,880 → 201 · 5,242,881+2 → 400 · txt+1 → 400 · png → 201 OK\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:40:51.598Z",
+                  "annotations": [
+                    {
+                      "type": "V7",
+                      "description": "0 → 400 · 31 → 400 (0 แถว) · 1 → 201 · 29 → 201 · 30 → 201 เสร็จครบใน 3.4 s · 5,242,879 → 201 · 5,242,880 → 201 · 5,242,881+2 → 400 · txt+1 → 400 · png → 201 OK"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-47f6150e555db3338720",
+          "file": "smoke.spec.ts",
+          "line": 458,
+          "column": 1
+        },
+        {
+          "title": "V8 · G3 ชุดด่วน 4/5/6 · data-urgent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V8",
+                  "description": "ด่วน 4 → 201 · ด่วน 5 → 201 · ด่วน 6 → 400 (0 แถว) · data-urgent true 9 แถว · ปกติ false"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2954,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V8] ด่วน 4 → 201 · ด่วน 5 → 201 · ด่วน 6 → 400 (0 แถว) · data-urgent true 9 แถว · ปกติ false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:01.675Z",
+                  "annotations": [
+                    {
+                      "type": "V8",
+                      "description": "ด่วน 4 → 201 · ด่วน 5 → 201 · ด่วน 6 → 400 (0 แถว) · data-urgent true 9 แถว · ปกติ false"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-dc5157416d62a1304a6e",
+          "file": "smoke.spec.ts",
+          "line": 500,
+          "column": 1
+        },
+        {
+          "title": "V9 · G4 ด่วนติดกัน ≤ 4 ขณะมีปกติรอ · ไม่มีปกติรอ → ติดกันได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V9",
+                  "description": "ปกติ 10 + ด่วน 5 + ด่วน 5 → UUUUNUUUUNUUNNNNNNNN (ด่วนติดกันสูงสุด 4) · ด่วนล้วน 10 → UUUUUUUUUU"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6595,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V9] ปกติ 10 + ด่วน 5 + ด่วน 5 → UUUUNUUUUNUUNNNNNNNN (ด่วนติดกันสูงสุด 4) · ด่วนล้วน 10 → UUUUUUUUUU\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:04.699Z",
+                  "annotations": [
+                    {
+                      "type": "V9",
+                      "description": "ปกติ 10 + ด่วน 5 + ด่วน 5 → UUUUNUUUUNUUNNNNNNNN (ด่วนติดกันสูงสุด 4) · ด่วนล้วน 10 → UUUUUUUUUU"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-f39d037d957a2ced7964",
+          "file": "smoke.spec.ts",
+          "line": 523,
+          "column": 1
+        },
+        {
+          "title": "V10 · G5 fail2 → OK ครั้งที่ 3 · poison → ERROR 3 ครั้ง · ok → 1 ครั้ง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V10",
+                  "description": "a8_f8_s8_fail2.jpg OK/3 · a8_f8_s8_poison.jpg ERROR/3 · a8_f8_s8_ok.jpg OK/1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4319,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V10] a8_f8_s8_fail2.jpg OK/3 · a8_f8_s8_poison.jpg ERROR/3 · a8_f8_s8_ok.jpg OK/1\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:11.330Z",
+                  "annotations": [
+                    {
+                      "type": "V10",
+                      "description": "a8_f8_s8_fail2.jpg OK/3 · a8_f8_s8_poison.jpg ERROR/3 · a8_f8_s8_ok.jpg OK/1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-f12842981eb1c9a0ff93",
+          "file": "smoke.spec.ts",
+          "line": 560,
+          "column": 1
+        },
+        {
+          "title": "V11 · G6 P+n 200 รับ · 201 → 429 Retry-After 60 · 209 → 120 · ชุดด่วนยังรับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V11",
+                  "description": "P 199 + 1 → 201 · telemetry-pending 200 · +1 → 429 Retry-After 60 · +9 → 429 Retry-After 120 · ด่วน 5 → 201"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6085,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V11] P 199 + 1 → 201 · telemetry-pending 200 · +1 → 429 Retry-After 60 · +9 → 429 Retry-After 120 · ด่วน 5 → 201\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:15.674Z",
+                  "annotations": [
+                    {
+                      "type": "V11",
+                      "description": "P 199 + 1 → 201 · telemetry-pending 200 · +1 → 429 Retry-After 60 · +9 → 429 Retry-After 120 · ด่วน 5 → 201"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-6dbe8e1610d5cd42fc4b",
+          "file": "smoke.spec.ts",
+          "line": 575,
+          "column": 1
+        },
+        {
+          "title": "V12 · G8 เหตุผล 9/10/11 ตัว · สถานะเดิมคงอยู่ · staff/admin แก้ไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V12",
+                  "description": "9 ตัว → 400 · \"␠␠9␠␠\" → 400 · 10 ตัว → 200 (WARN→OK original WARN) · 11 ตัว → 200 (ALERT→WARN) · staff1/admin1 → 403"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4791,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V12] 9 ตัว → 400 · \"␠␠9␠␠\" → 400 · 10 ตัว → 200 (WARN→OK original WARN) · 11 ตัว → 200 (ALERT→WARN) · staff1/admin1 → 403\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:21.787Z",
+                  "annotations": [
+                    {
+                      "type": "V12",
+                      "description": "9 ตัว → 400 · \"␠␠9␠␠\" → 400 · 10 ตัว → 200 (WARN→OK original WARN) · 11 ตัว → 200 (ALERT→WARN) · staff1/admin1 → 403"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-59b5840c1c97c32e5605",
+          "file": "smoke.spec.ts",
+          "line": 604,
+          "column": 1
+        },
+        {
+          "title": "V13 · G9 G10 ค่าขอบ · ไม่นับ INVALID/ERROR · เปลี่ยนตามแก้ผล · CSV ตรง report-row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V13",
+                  "description": "OK2 WARN1 INVALID1 → 66.7/none · INVALID1 ERROR1 → NA total 2 · CSV 2 แถวตรง report-row · แก้ WARN→OK → 100.0 · OK2 WARN2 → 50.0/red · OK1 WARN6 ALERT1 → 12.5/red · OK3 WARN2 → 60.0/none · OK3/16 → 18.8/red · OK5 WARN3 → 62.5/none"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8009,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V13] OK2 WARN1 INVALID1 → 66.7/none · INVALID1 ERROR1 → NA total 2 · CSV 2 แถวตรง report-row · แก้ WARN→OK → 100.0 · OK2 WARN2 → 50.0/red · OK1 WARN6 ALERT1 → 12.5/red · OK3 WARN2 → 60.0/none · OK3/16 → 18.8/red · OK5 WARN3 → 62.5/none\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:26.615Z",
+                  "annotations": [
+                    {
+                      "type": "V13",
+                      "description": "OK2 WARN1 INVALID1 → 66.7/none · INVALID1 ERROR1 → NA total 2 · CSV 2 แถวตรง report-row · แก้ WARN→OK → 100.0 · OK2 WARN2 → 50.0/red · OK1 WARN6 ALERT1 → 12.5/red · OK3 WARN2 → 60.0/none · OK3/16 → 18.8/red · OK5 WARN3 → 62.5/none"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-10bcccb7c5f9e7d4ccad",
+          "file": "smoke.spec.ts",
+          "line": 670,
+          "column": 1
+        },
+        {
+          "title": "V14 · G12 สิทธิ์ตามบทบาท (หน้า → /login · API → 403)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V14",
+                  "description": "staff2 เห็น U2 เท่านั้น · 7 หน้า → /login · 7 API → 403"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6044,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V14] staff2 เห็น U2 เท่านั้น · 7 หน้า → /login · 7 API → 403\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:34.665Z",
+                  "annotations": [
+                    {
+                      "type": "V14",
+                      "description": "staff2 เห็น U2 เท่านั้น · 7 หน้า → /login · 7 API → 403"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-460c66a75a335fdaf180",
+          "file": "smoke.spec.ts",
+          "line": 745,
+          "column": 1
+        },
+        {
+          "title": "V15 · ชุด 30 → upstream-row 2 แถว data-count > 0 · ล็อกมี 2 upstream",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V15",
+                  "description": "30 รายการเสร็จใน 2.3 s · 172.18.0.3:8201=15 up · 172.18.0.4:8101=15 up · ล็อก 30 บรรทัด"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4203,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V15] 30 รายการเสร็จใน 2.3 s · 172.18.0.3:8201=15 up · 172.18.0.4:8101=15 up · ล็อก 30 บรรทัด\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:40.833Z",
+                  "annotations": [
+                    {
+                      "type": "V15",
+                      "description": "30 รายการเสร็จใน 2.3 s · 172.18.0.3:8201=15 up · 172.18.0.4:8101=15 up · ล็อก 30 บรรทัด"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-fb62e9934a8e25d4f302",
+          "file": "smoke.spec.ts",
+          "line": 793,
+          "column": 1
+        },
+        {
+          "title": "V16 · stop mock-ai-1 → ชุด 20 ไม่มี ERROR · upstream mock-ai-1 down",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "V16",
+                  "description": "20 รายการ OK ทั้งหมดใน 3.4 s · 172.18.0.3:8201=0 down · 172.18.0.4:8101=20 up"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18709,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V16] 20 รายการ OK ทั้งหมดใน 3.4 s · 172.18.0.3:8201=0 down · 172.18.0.4:8101=20 up\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:41:45.061Z",
+                  "annotations": [
+                    {
+                      "type": "V16",
+                      "description": "20 รายการ OK ทั้งหมดใน 3.4 s · 172.18.0.3:8201=0 down · 172.18.0.4:8101=20 up"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-491c53b2c4d15a469a6f",
+          "file": "smoke.spec.ts",
+          "line": 834,
+          "column": 1
+        },
+        {
+          "title": "V17 · BUG_MODE=1 → ชุดเดียวกันตก ≥ 3 กติกา (R1–R4 · G3–G6)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "V17",
+                  "description": "BUG_MODE=1 ตก 3 กติกา: R1 R4 G6 · R1: a8_f6_s6.jpg ได้ WARN/1 คาด OK · R4: a20_f19_s6.jpg ได้ INVALID/1 คาด OK · G6: P+n=201 ได้ 201 Retry-After null คาด 429/60"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14416,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "  [V17] BUG_MODE=1 ตก 3 กติกา: R1 R4 G6 · R1: a8_f6_s6.jpg ได้ WARN/1 คาด OK · R4: a20_f19_s6.jpg ได้ INVALID/1 คาด OK · G6: P+n=201 ได้ 201 Retry-After null คาด 429/60\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-17T09:42:03.836Z",
+                  "annotations": [
+                    {
+                      "type": "V17",
+                      "description": "BUG_MODE=1 ตก 3 กติกา: R1 R4 G6 · R1: a8_f6_s6.jpg ได้ WARN/1 คาด OK · R4: a20_f19_s6.jpg ได้ INVALID/1 คาด OK · G6: P+n=201 ได้ 201 Retry-After null คาด 429/60"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-86d11b18046346d9016e",
+          "file": "smoke.spec.ts",
+          "line": 949,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T09:40:28.344Z",
+    "duration": 112071.95700000001,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

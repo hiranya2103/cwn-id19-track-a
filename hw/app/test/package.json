@@ -1,0 +1,13 @@
+{
+  "name": "coolercheck-smoke",
+  "private": true,
+  "description": "CoolerCheck smoke test V1–V17 (DESIGN.md §6.5) · Playwright",
+  "scripts": {
+    "fixtures": "python3 fixtures/make_fixtures.py",
+    "smoke": "bash run-smoke.sh 0",
+    "smoke:bug": "bash run-smoke.sh 1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0-alpha-2026-11-09"
+  }
+}

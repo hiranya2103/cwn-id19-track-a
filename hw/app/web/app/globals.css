@@ -1,0 +1,94 @@
+/* CoolerCheck · สไตล์ร่วมทุกหน้า (DESIGN §6.6) · สีหลัก #b91c1c · ไม่ทำ dark mode / responsive มือถือ */
+:root {
+  --cc-primary: #b91c1c;
+  --cc-primary-dark: #991b1b;
+  --cc-bar: #111827;
+  --cc-bg: #f3f4f6;
+  --cc-border: #e5e7eb;
+  --cc-text: #111827;
+  --cc-muted: #6b7280;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  font-family: 'Sarabun', 'Noto Sans Thai', 'Leelawadee UI', Tahoma, system-ui, sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+  padding-bottom: 34px; /* เว้นที่ให้ build-stamp ที่ติดท้ายจอ */
+}
+a { color: var(--cc-primary); }
+
+/* แถบบน */
+.cc-topbar { position: sticky; top: 0; z-index: 40; background: var(--cc-bar); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.cc-topbar-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 20px; padding: 10px 20px; }
+.cc-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.cc-brand img, .cc-brand svg { width: 34px; height: 34px; border-radius: 8px; }
+.cc-brand-name { font-size: 17px; font-weight: 700; letter-spacing: .2px; }
+.cc-mode { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .5px; background: rgba(185,28,28,.25); border: 1px solid rgba(248,113,113,.5); color: #fecaca; }
+.cc-nav { display: flex; gap: 4px; }
+.cc-nav a { color: #e5e7eb; text-decoration: none; padding: 6px 12px; border-radius: 8px; font-weight: 500; }
+.cc-nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.cc-nav a.active { background: var(--cc-primary); color: #fff; }
+.cc-user { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 12px; }
+.cc-user-box { text-align: right; line-height: 1.35; }
+.cc-user-box strong { color: #fff; font-size: 13px; }
+.cc-user-box span { color: #9ca3af; }
+.cc-logout { background: transparent; color: #f9fafb; border: 1px solid #4b5563; border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; }
+.cc-logout:hover { background: rgba(255,255,255,.08); }
+
+/* เนื้อหา */
+.cc-main { max-width: 1400px; margin: 0 auto; padding: 24px 20px; }
+.cc-h1 { font-size: 22px; margin: 0 0 4px; }
+.cc-sub { color: var(--cc-muted); margin: 0 0 18px; }
+.cc-card { background: #fff; border: 1px solid var(--cc-border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.cc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--cc-primary); color: #fff; border: 0; border-radius: 8px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+.cc-btn:hover:not(:disabled) { background: var(--cc-primary-dark); }
+.cc-btn:disabled { opacity: .5; cursor: not-allowed; }
+.cc-btn-ghost { background: #fff; color: var(--cc-text); border: 1px solid #d1d5db; }
+.cc-btn-ghost:hover:not(:disabled) { background: #f9fafb; }
+.cc-btn-sm { padding: 4px 10px; font-size: 12px; }
+.cc-input, .cc-select, .cc-textarea { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: 9px 11px; font: inherit; background: #fff; color: var(--cc-text); }
+.cc-input:focus, .cc-select:focus, .cc-textarea:focus { outline: 2px solid rgba(185,28,28,.35); border-color: var(--cc-primary); }
+.cc-label { display: block; font-weight: 600; margin: 0 0 6px; }
+.cc-field { margin-bottom: 14px; }
+.cc-error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; border-radius: 8px; padding: 10px 12px; margin: 12px 0 0; white-space: pre-wrap; }
+.cc-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; border-radius: 8px; padding: 10px 12px; margin: 12px 0 0; }
+.cc-muted { color: var(--cc-muted); }
+
+/* ป้ายสถานะ */
+.cc-badge { display: inline-block; min-width: 74px; text-align: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .3px; color: #fff; }
+.cc-badge-OK { background: #16a34a; }
+.cc-badge-WARN { background: #ca8a04; }
+.cc-badge-ALERT { background: #dc2626; }
+.cc-badge-INVALID { background: #6b7280; }
+.cc-badge-ERROR { background: #7c3aed; }
+.cc-badge-QUEUED, .cc-badge-PROCESSING { background: #e0f2fe; color: #0369a1; }
+
+/* ตาราง */
+.cc-table-wrap { background: #fff; border: 1px solid var(--cc-border); border-radius: 12px; overflow: auto; }
+.cc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cc-table th { position: sticky; top: 0; background: #f9fafb; text-align: left; font-weight: 600; color: #374151; padding: 9px 10px; border-bottom: 1px solid var(--cc-border); white-space: nowrap; }
+.cc-table td { padding: 7px 10px; border-bottom: 1px solid #f3f4f6; white-space: nowrap; }
+.cc-table tbody tr:hover { background: #fafafa; }
+.cc-num { text-align: right; font-variant-numeric: tabular-nums; }
+.cc-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.cc-urgent { color: #b91c1c; font-weight: 700; }
+
+/* กล่องโต้ตอบ */
+.cc-modal-back { position: fixed; inset: 0; z-index: 60; background: rgba(17,24,39,.55); display: flex; align-items: flex-start; justify-content: center; padding-top: 8vh; }
+.cc-modal { width: 520px; max-height: 84vh; overflow: auto; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.3); padding: 22px; }
+.cc-modal h2 { margin: 0 0 4px; font-size: 18px; }
+.cc-history { margin-top: 18px; border-top: 1px solid var(--cc-border); padding-top: 12px; }
+.cc-history ul { list-style: none; margin: 0; padding: 0; }
+.cc-history li { padding: 8px 0; border-bottom: 1px dashed var(--cc-border); font-size: 13px; }
+
+/* build-stamp ติดท้ายจอทุกหน้า */
+.cc-stamp { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #f9fafb; border-top: 1px solid var(--cc-border); color: #6b7280; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; padding: 6px 16px; text-align: center; }
+
+/* หน้า login */
+.cc-login-wrap { min-height: calc(100vh - 34px); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.cc-login { width: 380px; }
+.cc-login-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.cc-login-head img, .cc-login-head svg { width: 48px; height: 48px; border-radius: 10px; }
