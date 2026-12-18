@@ -1,0 +1,121 @@
+{
+ "console": "Total messages: 1 (Errors: 1, Warnings: 0)\n\n[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3430/favicon.ico:0",
+ "CH-01a": {
+  "err": "กรุณาเลือกภาพอย่างน้อย 1 ภาพ",
+  "rows": 0
+ },
+ "CH-01b": [
+  [
+   "ตู้ 5 หน้าร้าน.jpg",
+   "OK",
+   "OK"
+  ]
+ ],
+ "CH-01c": {
+  "path": "/submit",
+  "err": "\"fake.jpg\" ไม่ใช่ภาพ JPG หรือ PNG · ไม่ได้บันทึกรายการใดในชุด"
+ },
+ "CH-01c_rows": 1,
+ "CH-01d": {
+  "path": "/submit",
+  "err": "\"zero.jpg\" ไม่ใช่ภาพ JPG หรือ PNG · ไม่ได้บันทึกรายการใดในชุด"
+ },
+ "CH-01d_rows": 1,
+ "CH-01e_rows": [
+  [
+   "a8_f8_s8_01.jpg",
+   "OK",
+   "OK"
+  ],
+  [
+   "ตู้ 5 หน้าร้าน.jpg",
+   "OK",
+   "OK"
+  ]
+ ],
+ "CH-02a": {
+  "modal": null,
+  "rows": [
+   [
+    "a7_f6_s6.jpg",
+    "WARN",
+    "WARN"
+   ]
+  ]
+ },
+ "CH-02b": {
+  "modal": null,
+  "rows": [
+   [
+    "a7_f6_s6.jpg",
+    "WARN",
+    "WARN"
+   ]
+  ]
+ },
+ "CH-02c": {
+  "rows": [
+   [
+    "a7_f6_s6.jpg",
+    "ALERT",
+    "WARN"
+   ]
+  ],
+  "hist": [
+   "OK→ALERT",
+   "WARN→OK"
+  ]
+ },
+ "CH-02d": {
+  "x": null,
+  "img": 0,
+  "text": true
+ },
+ "CH-03a": {
+  "path": "/login",
+  "err": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+ },
+ "CH-03b": {
+  "path": "/login",
+  "err": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+ },
+ "CH-03c": {
+  "path": "/login",
+  "rows": 0
+ },
+ "CH-03d": {
+  "staff1 /report": "/login",
+  "admin1 /results": "/login"
+ },
+ "CH-04c": {
+  "/submit": [
+   459,
+   375
+  ],
+  "/results": [
+   459,
+   375
+  ]
+ },
+ "CH-04a": {
+  "path": "/report",
+  "date": "2026-12-18"
+ },
+ "CH-04b": [
+  [
+   "U1",
+   "NA",
+   "0"
+  ],
+  [
+   "U2",
+   "NA",
+   "0"
+  ]
+ ],
+ "CH-04d": {
+  "before": 2,
+  "after": 4,
+  "noReload": 1
+ }
+}

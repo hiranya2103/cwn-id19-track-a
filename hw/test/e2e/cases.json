@@ -1,0 +1,1116 @@
+[
+ {
+  "id": "TC-R1-1",
+  "title": "T 9 → ALERT",
+  "req": [
+   "BR-R1",
+   "FR-06"
+  ],
+  "data": "`a3_f3_s3.jpg`",
+  "expected": "แถวผลเป็น `ALERT`",
+  "file": "a3_f3_s3.jpg",
+  "status": "ALERT",
+  "min": true
+ },
+ {
+  "id": "TC-R1-2",
+  "title": "T 10 → WARN",
+  "req": [
+   "BR-R1",
+   "FR-06"
+  ],
+  "data": "`a4_f3_s3.jpg`",
+  "expected": "แถวผลเป็น `WARN`",
+  "file": "a4_f3_s3.jpg",
+  "status": "WARN",
+  "min": true
+ },
+ {
+  "id": "TC-R1-3",
+  "title": "T 11 → WARN",
+  "req": [
+   "BR-R1",
+   "FR-06"
+  ],
+  "data": "`a5_f3_s3.jpg`",
+  "expected": "แถวผลเป็น `WARN`",
+  "file": "a5_f3_s3.jpg",
+  "status": "WARN",
+  "min": true
+ },
+ {
+  "id": "TC-R1-4",
+  "title": "T 19 → WARN",
+  "req": [
+   "BR-R1",
+   "FR-06"
+  ],
+  "data": "`a7_f6_s6.jpg`",
+  "expected": "แถวผลเป็น `WARN`",
+  "file": "a7_f6_s6.jpg",
+  "status": "WARN",
+  "min": true
+ },
+ {
+  "id": "TC-R1-5",
+  "title": "T 20 → OK",
+  "req": [
+   "BR-R1",
+   "FR-06"
+  ],
+  "data": "`a8_f6_s6.jpg`",
+  "expected": "แถวผลเป็น `OK`",
+  "file": "a8_f6_s6.jpg",
+  "status": "OK",
+  "min": true
+ },
+ {
+  "id": "TC-R1-6",
+  "title": "T 21 → OK",
+  "req": [
+   "BR-R1",
+   "FR-06"
+  ],
+  "data": "`a9_f6_s6.jpg`",
+  "expected": "แถวผลเป็น `OK`",
+  "file": "a9_f6_s6.jpg",
+  "status": "OK",
+  "min": true
+ },
+ {
+  "id": "TC-R2-1",
+  "title": "N 0 → ALERT",
+  "req": [
+   "BR-R2",
+   "FR-06"
+  ],
+  "data": "`a12_f12_s0.jpg`",
+  "expected": "แถวผลเป็น `ALERT`",
+  "file": "a12_f12_s0.jpg",
+  "status": "ALERT",
+  "min": true
+ },
+ {
+  "id": "TC-R3-1",
+  "title": "N 1 · R3 ชนะ R1 OK → WARN",
+  "req": [
+   "BR-R3",
+   "BR-G7",
+   "FR-06"
+  ],
+  "data": "`a12_f12_s1.jpg`",
+  "expected": "แถวผลเป็น `WARN`",
+  "file": "a12_f12_s1.jpg",
+  "status": "WARN",
+  "min": true
+ },
+ {
+  "id": "TC-R3-2",
+  "title": "N 2 → WARN",
+  "req": [
+   "BR-R3",
+   "FR-06"
+  ],
+  "data": "`a12_f12_s2.jpg`",
+  "expected": "แถวผลเป็น `WARN`",
+  "file": "a12_f12_s2.jpg",
+  "status": "WARN",
+  "min": true
+ },
+ {
+  "id": "TC-R3-3",
+  "title": "N 3 → OK",
+  "req": [
+   "BR-R3",
+   "FR-06"
+  ],
+  "data": "`a12_f12_s3.jpg`",
+  "expected": "แถวผลเป็น `OK`",
+  "file": "a12_f12_s3.jpg",
+  "status": "OK",
+  "min": true
+ },
+ {
+  "id": "TC-R3-4",
+  "title": "N 4 → OK",
+  "req": [
+   "BR-R3",
+   "FR-06"
+  ],
+  "data": "`a12_f12_s4.jpg`",
+  "expected": "แถวผลเป็น `OK`",
+  "file": "a12_f12_s4.jpg",
+  "status": "OK",
+  "min": true
+ },
+ {
+  "id": "TC-R4-1",
+  "title": "T 0 → INVALID",
+  "req": [
+   "BR-R4",
+   "FR-06"
+  ],
+  "data": "`a0_f0_s0.jpg`",
+  "expected": "แถวผลเป็น `INVALID`",
+  "file": "a0_f0_s0.jpg",
+  "status": "INVALID",
+  "min": true
+ },
+ {
+  "id": "TC-R4-2",
+  "title": "T 1 → ALERT",
+  "req": [
+   "BR-R4",
+   "FR-06"
+  ],
+  "data": "`a1_f0_s0.jpg`",
+  "expected": "แถวผลเป็น `ALERT`",
+  "file": "a1_f0_s0.jpg",
+  "status": "ALERT",
+  "min": true
+ },
+ {
+  "id": "TC-R4-3",
+  "title": "T 2 → ALERT",
+  "req": [
+   "BR-R4",
+   "FR-06"
+  ],
+  "data": "`a1_f1_s0.jpg`",
+  "expected": "แถวผลเป็น `ALERT`",
+  "file": "a1_f1_s0.jpg",
+  "status": "ALERT",
+  "min": true
+ },
+ {
+  "id": "TC-R4-4",
+  "title": "T 44 → OK",
+  "req": [
+   "BR-R4",
+   "FR-06"
+  ],
+  "data": "`a20_f18_s6.jpg`",
+  "expected": "แถวผลเป็น `OK`",
+  "file": "a20_f18_s6.jpg",
+  "status": "OK",
+  "min": true
+ },
+ {
+  "id": "TC-R4-5",
+  "title": "T 45 → OK",
+  "req": [
+   "BR-R4",
+   "FR-06"
+  ],
+  "data": "`a20_f19_s6.jpg`",
+  "expected": "แถวผลเป็น `OK`",
+  "file": "a20_f19_s6.jpg",
+  "status": "OK",
+  "min": true
+ },
+ {
+  "id": "TC-R4-6",
+  "title": "T 46 → INVALID",
+  "req": [
+   "BR-R4",
+   "FR-06"
+  ],
+  "data": "`a20_f20_s6.jpg`",
+  "expected": "แถวผลเป็น `INVALID`",
+  "file": "a20_f20_s6.jpg",
+  "status": "INVALID",
+  "min": true
+ },
+ {
+  "id": "TC-PRI-1",
+  "title": "R4 ชนะ R2 → INVALID",
+  "req": [
+   "BR-G7",
+   "FR-06"
+  ],
+  "data": "`a0_f0_s0.jpg`",
+  "expected": "แถวผลเป็น `INVALID`",
+  "file": "a0_f0_s0.jpg",
+  "status": "INVALID",
+  "min": true
+ },
+ {
+  "id": "TC-PRI-2",
+  "title": "T 46 · N 1 · R4 ชนะ R3 → INVALID",
+  "req": [
+   "BR-G7",
+   "FR-06"
+  ],
+  "data": "`a30_f15_s1.jpg`",
+  "expected": "แถวผลเป็น `INVALID`",
+  "file": "a30_f15_s1.jpg",
+  "status": "INVALID",
+  "min": true
+ },
+ {
+  "id": "TC-PRI-3",
+  "title": "T 9 · เข้า R1 ข้อเดียว → ALERT",
+  "req": [
+   "BR-R1",
+   "FR-06"
+  ],
+  "data": "`a3_f3_s3_pri.jpg`",
+  "expected": "แถวผลเป็น `ALERT`",
+  "file": "a3_f3_s3_pri.jpg",
+  "status": "ALERT",
+  "min": false
+ },
+ {
+  "id": "TC-PRI-4",
+  "title": "T 11 · N 0 · R2 ALERT ชนะ R1 WARN → ALERT",
+  "req": [
+   "BR-G7",
+   "FR-06"
+  ],
+  "data": "`a6_f5_s0.jpg`",
+  "expected": "แถวผลเป็น `ALERT`",
+  "file": "a6_f5_s0.jpg",
+  "status": "ALERT",
+  "min": false
+ },
+ {
+  "id": "TC-MOCK-1",
+  "title": "ชื่อไม่ตรงรูปแบบ → a8_f8_s8 → OK",
+  "req": [
+   "FR-14",
+   "FR-06"
+  ],
+  "data": "`cooler.jpg`",
+  "expected": "แถวผลเป็น `OK`",
+  "file": "cooler.jpg",
+  "status": "OK",
+  "min": true
+ },
+ {
+  "id": "TC-MOCK-2",
+  "title": "มีข้อความต่อท้ายชื่อ → OK",
+  "req": [
+   "FR-14",
+   "FR-06"
+  ],
+  "data": "`a9_f7_s5_a.jpg`",
+  "expected": "แถวผลเป็น `OK`",
+  "file": "a9_f7_s5_a.jpg",
+  "status": "OK",
+  "min": false
+ },
+ {
+  "id": "TC-AUTH-1",
+  "title": "ล็อกอิน 4 บัญชีเข้าหน้าแรกของบทบาท",
+  "req": [
+   "FR-01",
+   "FR-12"
+  ],
+  "data": "staff1 · staff2 · reviewer1 · admin1",
+  "expected": "ไป /submit · /submit · /results · /telemetry",
+  "min": false
+ },
+ {
+  "id": "TC-AUTH-2",
+  "title": "รหัสผ่านผิดไม่สร้างเซสชัน",
+  "req": [
+   "FR-01"
+  ],
+  "data": "staff1 + รหัสผิด",
+  "expected": "เห็น `login-error` · เปิด /submit แล้วกลับ /login",
+  "min": false
+ },
+ {
+  "id": "TC-AUTH-3",
+  "title": "ช่องว่างเปล่าและชื่อตัวใหญ่",
+  "req": [
+   "FR-01"
+  ],
+  "data": "ไม่กรอกอะไร · `STAFF1`",
+  "expected": "เห็น `login-error` ทั้งสองครั้ง",
+  "src": "CH-03a CH-03b",
+  "min": false
+ },
+ {
+  "id": "TC-AUTH-4",
+  "title": "ออกจากระบบแล้วกดย้อนกลับ",
+  "req": [
+   "FR-01",
+   "FR-12",
+   "BR-G12"
+  ],
+  "data": "staff1 มีผล 1 รายการ",
+  "expected": "อยู่ที่ /login ไม่เห็นแถวผล",
+  "src": "CH-03c",
+  "min": false
+ },
+ {
+  "id": "TC-HEALTH-1",
+  "title": "health และ build-stamp ทุกหน้า",
+  "req": [
+   "FR-13"
+  ],
+  "data": "/api/health · ทุกหน้าของ 3 บทบาท",
+  "expected": "`status: ok` · build-stamp 1 ชิ้นต่อหน้า มีป้ายเครื่องและ mock",
+  "min": false
+ },
+ {
+  "id": "TC-G1-1",
+  "title": "ชุด 0 ภาพ",
+  "req": [
+   "BR-G1",
+   "FR-02",
+   "FR-03"
+  ],
+  "data": "ภาพปกติ 0 ไฟล์",
+  "expected": "ปฏิเสธทั้งชุด · `submit-error` · ไม่มีแถวใหม่",
+  "n": 0,
+  "accept": 0,
+  "min": false
+ },
+ {
+  "id": "TC-G1-2",
+  "title": "ชุด 1 ภาพ",
+  "req": [
+   "BR-G1",
+   "FR-02",
+   "FR-03"
+  ],
+  "data": "ภาพปกติ 1 ไฟล์",
+  "expected": "รับ · มีแถวใหม่ 1 แถว",
+  "n": 1,
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G1-3",
+  "title": "ชุด 2 ภาพ",
+  "req": [
+   "BR-G1",
+   "FR-02",
+   "FR-03"
+  ],
+  "data": "ภาพปกติ 2 ไฟล์",
+  "expected": "รับ · มีแถวใหม่ 2 แถว",
+  "n": 2,
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G1-4",
+  "title": "ชุด 29 ภาพ",
+  "req": [
+   "BR-G1",
+   "FR-02",
+   "FR-03"
+  ],
+  "data": "ภาพปกติ 29 ไฟล์",
+  "expected": "รับ · มีแถวใหม่ 29 แถว",
+  "n": 29,
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G1-5",
+  "title": "ชุด 30 ภาพ",
+  "req": [
+   "BR-G1",
+   "FR-02",
+   "FR-03",
+   "NFR-07"
+  ],
+  "data": "ภาพปกติ 30 ไฟล์",
+  "expected": "รับ · มีแถวใหม่ 30 แถว · ได้สถานะสุดท้ายครบใน 60 วินาที",
+  "n": 30,
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G1-6",
+  "title": "ชุด 31 ภาพ",
+  "req": [
+   "BR-G1",
+   "FR-02",
+   "FR-03"
+  ],
+  "data": "ภาพปกติ 31 ไฟล์",
+  "expected": "ปฏิเสธทั้งชุด · `submit-error` · ไม่มีแถวใหม่",
+  "n": 31,
+  "accept": 0,
+  "min": false
+ },
+ {
+  "id": "TC-G2-1",
+  "title": "ไฟล์ 5,242,879 ไบต์",
+  "req": [
+   "BR-G2",
+   "FR-02"
+  ],
+  "data": "ไฟล์ 5,242,879 ไบต์",
+  "expected": "รับ",
+  "size": "lt",
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G2-2",
+  "title": "ไฟล์ 5,242,880 ไบต์",
+  "req": [
+   "BR-G2",
+   "FR-02"
+  ],
+  "data": "ไฟล์ 5,242,880 ไบต์",
+  "expected": "รับ",
+  "size": "eq",
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G2-3",
+  "title": "ไฟล์ 5,242,881 ไบต์",
+  "req": [
+   "BR-G2",
+   "FR-02"
+  ],
+  "data": "ไฟล์ 5,242,881 ไบต์ + ภาพปกติ 2 ไฟล์",
+  "expected": "ปฏิเสธทั้งชุด ไม่มีแถวใหม่แม้แต่ภาพที่ถูกต้อง",
+  "size": "gt",
+  "accept": 0,
+  "min": false
+ },
+ {
+  "id": "TC-G2-4",
+  "title": "ไฟล์ .txt ปนในชุด",
+  "req": [
+   "BR-G2",
+   "FR-02"
+  ],
+  "data": "`notes.txt` + ภาพปกติ 1",
+  "expected": "ปฏิเสธทั้งชุด ไม่มีแถวใหม่",
+  "min": false
+ },
+ {
+  "id": "TC-G2-5",
+  "title": "ภาพอีกนามสกุล",
+  "req": [
+   "BR-G2",
+   "FR-02"
+  ],
+  "data": "PNG (`a8_f8_s8.png`)",
+  "expected": "รับ ได้สถานะ OK",
+  "min": false
+ },
+ {
+  "id": "TC-G2-6",
+  "title": "ไฟล์ปลอมนามสกุลและไฟล์ 0 ไบต์",
+  "req": [
+   "BR-G2",
+   "FR-02"
+  ],
+  "data": "ข้อความเปลี่ยนชื่อเป็น .jpg · ไฟล์ว่าง",
+  "expected": "ปฏิเสธทั้งสองชุด",
+  "src": "CH-01c CH-01d",
+  "min": false
+ },
+ {
+  "id": "TC-G3-1",
+  "title": "ชุดด่วน 4 ภาพ",
+  "req": [
+   "BR-G3",
+   "FR-02"
+  ],
+  "data": "ด่วน 4 ไฟล์",
+  "expected": "รับ · 4 แถวเป็น `data-urgent=true`",
+  "n": 4,
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G3-2",
+  "title": "ชุดด่วน 5 ภาพ",
+  "req": [
+   "BR-G3",
+   "FR-02"
+  ],
+  "data": "ด่วน 5 ไฟล์",
+  "expected": "รับ · 5 แถวเป็น `data-urgent=true`",
+  "n": 5,
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G3-3",
+  "title": "ชุดด่วน 6 ภาพ",
+  "req": [
+   "BR-G3",
+   "FR-02"
+  ],
+  "data": "ด่วน 6 ไฟล์",
+  "expected": "ปฏิเสธทั้งชุด ไม่มีแถวใหม่",
+  "n": 6,
+  "accept": 0,
+  "min": false
+ },
+ {
+  "id": "TC-G4-1",
+  "title": "ด่วนแทรกได้ติดกันไม่เกิน 4",
+  "req": [
+   "BR-G4",
+   "FR-04"
+  ],
+  "data": "หยุดตัวหยิบ → ปกติ 10 → ด่วน 5 → ด่วน 5 → เปิด",
+  "expected": "ลำดับ ด่วน 4 · ปกติ 1 · ด่วน 4 · ปกติ 1 · ด่วน 2 · ปกติ 8 · กลุ่มเดียวกันเรียงตามเวลารับ",
+  "min": false
+ },
+ {
+  "id": "TC-G4-2",
+  "title": "ไม่มีงานปกติรอ ด่วนติดกันได้",
+  "req": [
+   "BR-G4",
+   "FR-04"
+  ],
+  "data": "หยุด → ด่วน 5 + ด่วน 5 → เปิด",
+  "expected": "ด่วนติดกัน 10 รายการ",
+  "min": false
+ },
+ {
+  "id": "TC-G4-3",
+  "title": "ด่วนติดกัน 3 แล้วรายการที่ 4 ยังเป็นด่วนได้",
+  "req": [
+   "BR-G4",
+   "FR-04"
+  ],
+  "data": "หยุด → ปกติ 2 → ด่วน 4 → เปิด",
+  "expected": "ลำดับ ด่วน 4 · ปกติ 2 (หลังด่วน 3 ยังหยิบด่วนต่อ)",
+  "min": false
+ },
+ {
+  "id": "TC-G5-1",
+  "title": "ล้ม 2 ครั้งแล้วสำเร็จ",
+  "req": [
+   "BR-G5",
+   "FR-05",
+   "FR-14"
+  ],
+  "data": "ไฟล์ `…fail2`",
+  "expected": "`OK` · `data-attempts=3`",
+  "min": false
+ },
+ {
+  "id": "TC-G5-2",
+  "title": "ล้มทุกครั้ง หยุดที่ 3",
+  "req": [
+   "BR-G5",
+   "FR-05",
+   "FR-14"
+  ],
+  "data": "ไฟล์ `…poison`",
+  "expected": "`ERROR` · `data-attempts=3` ไม่มีครั้งที่ 4",
+  "min": false
+ },
+ {
+  "id": "TC-G5-3",
+  "title": "สำเร็จครั้งแรก",
+  "req": [
+   "BR-G5",
+   "FR-05"
+  ],
+  "data": "ภาพปกติ",
+  "expected": "`OK` · `data-attempts=1` · มี upstream และ request id",
+  "min": false
+ },
+ {
+  "id": "TC-G5-4",
+  "title": "AI ไม่ตอบเกิน 60 วินาที ส่งใหม่",
+  "req": [
+   "BR-G5",
+   "FR-05"
+  ],
+  "data": "แช่แข็ง mock ทั้ง 2 ตัว (`docker compose pause`) จับเวลาจากที่หยิบครั้งที่ 1 ด้วย `picked_at` ในฐานข้อมูล แล้วเปิดเมื่อเริ่มครั้งที่ 2",
+  "expected": "วินาทีที่ 59 ยังเป็นครั้งที่ 1 · ครั้งที่ 2 เริ่มหลังครบ 60 วินาที ไม่เกิน 65 · หลังเปิดได้ `OK`",
+  "min": false
+ },
+ {
+  "id": "TC-G6-1",
+  "title": "คิวปกติ 198 + 1 = 199",
+  "req": [
+   "BR-G6",
+   "FR-02"
+  ],
+  "data": "หยุดตัวหยิบ · คิวมี 198 แล้วส่ง 1 ภาพ",
+  "expected": "รับ",
+  "p": 198,
+  "n": 1,
+  "retry": null,
+  "min": false
+ },
+ {
+  "id": "TC-G6-2",
+  "title": "คิวปกติ 199 + 1 = 200",
+  "req": [
+   "BR-G6",
+   "FR-02"
+  ],
+  "data": "หยุดตัวหยิบ · คิวมี 199 แล้วส่ง 1 ภาพ",
+  "expected": "รับ",
+  "p": 199,
+  "n": 1,
+  "retry": null,
+  "min": false
+ },
+ {
+  "id": "TC-G6-3",
+  "title": "คิวปกติ 200 + 1 = 201",
+  "req": [
+   "BR-G6",
+   "FR-02"
+  ],
+  "data": "หยุดตัวหยิบ · คิวมี 200 แล้วส่ง 1 ภาพ",
+  "expected": "HTTP 429 · `Retry-After: 60` · ไม่มีแถวใหม่",
+  "p": 200,
+  "n": 1,
+  "retry": 60,
+  "min": false
+ },
+ {
+  "id": "TC-G6-4",
+  "title": "คิวปกติ 200 + 9 = 209",
+  "req": [
+   "BR-G6",
+   "FR-02"
+  ],
+  "data": "หยุดตัวหยิบ · คิวมี 200 แล้วส่ง 9 ภาพ",
+  "expected": "HTTP 429 · `Retry-After: 120` · ไม่มีแถวใหม่",
+  "p": 200,
+  "n": 9,
+  "retry": 120,
+  "min": false
+ },
+ {
+  "id": "TC-G6-5",
+  "title": "คิวเต็ม ชุดด่วนยังส่งได้",
+  "req": [
+   "BR-G6",
+   "FR-02"
+  ],
+  "data": "คิวมี 200 แล้วส่งด่วน 5 ภาพ",
+  "expected": "รับ · `telemetry-pending` ยังเป็น 200",
+  "min": false
+ },
+ {
+  "id": "TC-G8-1",
+  "title": "เหตุผล 9 ตัวอักษร",
+  "req": [
+   "BR-G8",
+   "FR-08"
+  ],
+  "data": "`ขวดนับผิด`",
+  "expected": "ปฏิเสธ · `override-error` · สถานะเดิม",
+  "reason": "ขวดนับผิด",
+  "accept": 0,
+  "min": false
+ },
+ {
+  "id": "TC-G8-2",
+  "title": "เหตุผล 10 ตัวอักษร",
+  "req": [
+   "BR-G8",
+   "FR-08"
+  ],
+  "data": "`ขวดนับผิด1`",
+  "expected": "บันทึก · `data-original-status` คงเดิม",
+  "reason": "ขวดนับผิด1",
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G8-3",
+  "title": "เหตุผล 11 ตัวอักษร",
+  "req": [
+   "BR-G8",
+   "FR-08"
+  ],
+  "data": "`ขวดนับผิด12`",
+  "expected": "บันทึก · `data-original-status` คงเดิม",
+  "reason": "ขวดนับผิด12",
+  "accept": 1,
+  "min": false
+ },
+ {
+  "id": "TC-G8-4",
+  "title": "ช่องว่างหัวท้ายไม่นับ",
+  "req": [
+   "BR-G8",
+   "FR-08"
+  ],
+  "data": "`␠␠ขวดนับผิด␠␠`",
+  "expected": "ปฏิเสธ · `override-error`",
+  "reason": "  ขวดนับผิด  ",
+  "accept": 0,
+  "min": false
+ },
+ {
+  "id": "TC-G8-5",
+  "title": "ผู้ส่งงานและผู้ดูแลระบบแก้ผลไม่ได้",
+  "req": [
+   "BR-G8",
+   "BR-G12",
+   "FR-08"
+  ],
+  "data": "staff1 ดูปุ่มใน /results · staff1 และ admin1 เรียก `POST /api/items/<id>/override`",
+  "expected": "ไม่เห็นปุ่มแก้ผล · API ตอบ 403 · ผลไม่เปลี่ยน",
+  "min": false
+ },
+ {
+  "id": "TC-G8-6",
+  "title": "ยกเลิกหรือกด Esc ไม่บันทึก",
+  "req": [
+   "BR-G8",
+   "FR-08"
+  ],
+  "data": "กรอกเหตุผลแล้วกดยกเลิก · กรอกแล้วกด Esc",
+  "expected": "กล่องปิด สถานะไม่เปลี่ยน ไม่มีประวัติ",
+  "src": "CH-02a CH-02b",
+  "min": false
+ },
+ {
+  "id": "TC-G8-7",
+  "title": "แก้ 2 ครั้ง ประวัติครบ",
+  "req": [
+   "BR-G8",
+   "FR-08"
+  ],
+  "data": "WARN → OK → ALERT",
+  "expected": "ประวัติ 2 แถว มีผู้แก้และเวลา · สถานะเดิมยังเป็น WARN",
+  "src": "CH-02c",
+  "min": false
+ },
+ {
+  "id": "TC-G8-8",
+  "title": "HTML ในเหตุผลเป็นข้อความธรรมดา",
+  "req": [
+   "BR-G8",
+   "FR-08"
+  ],
+  "data": "`<img src=x onerror=…>`",
+  "expected": "เห็นเป็นข้อความ ไม่มีสคริปต์ทำงาน",
+  "src": "CH-02d",
+  "min": false
+ },
+ {
+  "id": "TC-G9-1",
+  "title": "OK 2 จาก 3",
+  "req": [
+   "BR-G9",
+   "FR-09"
+  ],
+  "data": "OK 2 · WARN 1 · INVALID 1",
+  "expected": "`66.7` · INVALID ไม่เข้าตัวหาร",
+  "ok": 2,
+  "warn": 1,
+  "rate": "66.7",
+  "min": false
+ },
+ {
+  "id": "TC-G9-2",
+  "title": "OK 1 จาก 8",
+  "req": [
+   "BR-G9",
+   "FR-09"
+  ],
+  "data": "OK 1 · WARN 7",
+  "expected": "`12.5`",
+  "ok": 1,
+  "warn": 7,
+  "rate": "12.5",
+  "min": false
+ },
+ {
+  "id": "TC-G9-3",
+  "title": "ปัดครึ่งขึ้น 18.75",
+  "req": [
+   "BR-G9",
+   "FR-09"
+  ],
+  "data": "OK 3 · WARN 13",
+  "expected": "`18.8`",
+  "ok": 3,
+  "warn": 13,
+  "rate": "18.8",
+  "min": false
+ },
+ {
+  "id": "TC-G9-4",
+  "title": "ไม่มีตัวหาร",
+  "req": [
+   "BR-G9",
+   "FR-09"
+  ],
+  "data": "INVALID 1 · ERROR 1",
+  "expected": "`NA` · `data-total=2`",
+  "min": false
+ },
+ {
+  "id": "TC-G9-5",
+  "title": "อัตราเปลี่ยนตามผลที่แก้",
+  "req": [
+   "BR-G9",
+   "FR-09",
+   "FR-08"
+  ],
+  "data": "OK 2 · WARN 1 แล้วแก้ WARN เป็น OK",
+  "expected": "`66.7` → `100.0`",
+  "min": false
+ },
+ {
+  "id": "TC-G9-6",
+  "title": "ตัดวันตามเวลาไทย",
+  "req": [
+   "BR-G9",
+   "FR-09"
+  ],
+  "data": "2 รายการ เวลารับ 23:59:59 และ 00:00:00 ไทย (ปรับเวลาในฐานข้อมูล)",
+  "expected": "รายการแรกอยู่ในวันแรก รายการที่สองอยู่ในวันถัดไป",
+  "min": false
+ },
+ {
+  "id": "TC-G9-7",
+  "title": "วันที่ผิดรูปและวันพรุ่งนี้",
+  "req": [
+   "FR-09"
+  ],
+  "data": "`?date=abc` · วันพรุ่งนี้",
+  "expected": "หน้าไม่พัง ใช้วันนี้แทน · พรุ่งนี้เป็น NA ทุกหน่วยงาน",
+  "src": "CH-04a CH-04b",
+  "min": false
+ },
+ {
+  "id": "TC-G10-1",
+  "title": "เส้นแดง 599/401 = 59.9",
+  "req": [
+   "BR-G10",
+   "FR-09"
+  ],
+  "data": "1,000 รายการ OK/WARN 599/401 = 59.9 (เติมในฐานข้อมูล)",
+  "expected": "`data-alert=red`",
+  "ok": 599,
+  "alert": "red",
+  "min": false
+ },
+ {
+  "id": "TC-G10-2",
+  "title": "เส้นแดง 600/400 = 60.0",
+  "req": [
+   "BR-G10",
+   "FR-09"
+  ],
+  "data": "1,000 รายการ OK/WARN 600/400 = 60.0 (เติมในฐานข้อมูล)",
+  "expected": "`data-alert=none`",
+  "ok": 600,
+  "alert": "none",
+  "min": false
+ },
+ {
+  "id": "TC-G10-3",
+  "title": "เส้นแดง 601/399 = 60.1",
+  "req": [
+   "BR-G10",
+   "FR-09"
+  ],
+  "data": "1,000 รายการ OK/WARN 601/399 = 60.1 (เติมในฐานข้อมูล)",
+  "expected": "`data-alert=none`",
+  "ok": 601,
+  "alert": "none",
+  "min": false
+ },
+ {
+  "id": "TC-G11-1",
+  "title": "CSV ตรงกับหน้ารายงาน",
+  "req": [
+   "BR-G11",
+   "FR-10"
+  ],
+  "data": "2 หน่วยงาน มีครบ OK WARN INVALID ERROR",
+  "expected": "หัวคอลัมน์ตรงกติกา · ทุกค่าเท่ากับ `report-row`",
+  "min": false
+ },
+ {
+  "id": "TC-G12-1",
+  "title": "เห็นเฉพาะหน่วยงานตัวเอง",
+  "req": [
+   "BR-G12",
+   "FR-12",
+   "FR-07"
+  ],
+  "data": "staff1 ส่ง 2 · staff2 ส่ง 1",
+  "expected": "staff1 เห็น U1 · staff2 เห็น U2 · reviewer1 เห็น 3 แถว",
+  "min": false
+ },
+ {
+  "id": "TC-G12-2",
+  "title": "พิมพ์ URL ข้ามสิทธิ์",
+  "req": [
+   "BR-G12",
+   "FR-12"
+  ],
+  "data": "staff1: /telemetry /report · reviewer1: /telemetry /submit · admin1: /submit /results /report",
+  "expected": "กลับ /login ทุกหน้า",
+  "src": "CH-03d",
+  "min": false
+ },
+ {
+  "id": "TC-G12-3",
+  "title": "เรียก API ข้ามสิทธิ์",
+  "req": [
+   "BR-G12",
+   "FR-12"
+  ],
+  "data": "ไม่ล็อกอิน: GET items · staff1: GET telemetry, GET report · reviewer1: GET telemetry, POST batches · admin1: GET items, POST batches",
+  "expected": "403 ทุกคำขอ",
+  "min": false
+ },
+ {
+  "id": "TC-LIST-1",
+  "title": "300 แถวในหน้าเดียว ใหม่อยู่บน",
+  "req": [
+   "FR-07",
+   "NFR-11"
+  ],
+  "data": "10 ชุด × 30 ภาพ",
+  "expected": "300 แถวในหน้าเดียว · แถวแรกเป็นของชุดสุดท้าย",
+  "min": false
+ },
+ {
+  "id": "TC-NAME-1",
+  "title": "ชื่อไฟล์ภาษาไทยมีช่องว่าง",
+  "req": [
+   "FR-02",
+   "FR-03"
+  ],
+  "data": "`ร้าน ที่ 5.jpg`",
+  "expected": "ชื่อในตารางตรงเดิมทุกตัว",
+  "src": "CH-01b",
+  "min": false
+ },
+ {
+  "id": "TC-DUP-1",
+  "title": "ดับเบิลคลิกปุ่มส่ง",
+  "req": [
+   "FR-02",
+   "FR-03"
+  ],
+  "data": "ภาพ 1 ไฟล์",
+  "expected": "ได้แถวเดียว",
+  "src": "CH-01e",
+  "min": false
+ },
+ {
+  "id": "TC-TEL-1",
+  "title": "งานกระจาย 2 เครื่อง และมีในล็อก",
+  "req": [
+   "FR-11",
+   "FR-05"
+  ],
+  "data": "ชุด 30 ภาพ",
+  "expected": "`upstream-row` 2 แถว up ทั้งคู่ รวม 30 · ทุก request id อยู่ใน nginx_access.log",
+  "min": false
+ },
+ {
+  "id": "TC-TEL-2",
+  "title": "หน้าระบบอัปเดตเอง",
+  "req": [
+   "FR-11"
+  ],
+  "data": "เปิด /telemetry ค้างไว้ แล้วมีงานใหม่ 3 ภาพ",
+  "expected": "จำนวนคำตอบเพิ่ม 3 โดยไม่โหลดหน้าใหม่",
+  "src": "CH-04d",
+  "min": false
+ },
+ {
+  "id": "TC-FAIL-1",
+  "title": "เครื่อง AI ดับ 1 ตัว",
+  "req": [
+   "FR-11",
+   "FR-05",
+   "NFR-05"
+  ],
+  "data": "หยุด `mock-ai-1` แล้วส่ง 20 ภาพ",
+  "expected": "ไม่มี ERROR · `mock-ai-1` เป็น down",
+  "min": false
+ },
+ {
+  "id": "TC-UI-1",
+  "title": "จอมือถือ 375 px",
+  "req": [
+   "FR-02",
+   "FR-07"
+  ],
+  "data": "/submit · /results · /login",
+  "expected": "หน้าไม่ล้นแนวนอน ปุ่มออกจากระบบอยู่ในจอ",
+  "src": "CH-04c",
+  "min": false
+ },
+ {
+  "id": "TC-UI-2",
+  "title": "ทุกหน้าไม่มี error ใน console",
+  "req": [
+   "FR-13"
+  ],
+  "data": "หน้าแรกของ 3 บทบาทและ /login",
+  "expected": "ไม่มี error (รวมไอคอนแท็บ)",
+  "src": "CH-03",
+  "min": false
+ },
+ {
+  "id": "TC-API-1",
+  "title": "API ทดสอบต้องมีรหัส",
+  "req": [
+   "FR-15"
+  ],
+  "data": "`/api/test/reset` ไม่มี key · key ผิด · key ถูก",
+  "expected": "สองกรณีแรกถูกปฏิเสธและข้อมูลยังอยู่ · กรณีสุดท้ายล้างข้อมูล",
+  "min": false
+ },
+ {
+  "id": "TC-SEC-1",
+  "title": "NGINX ปฏิเสธคำขอที่ไม่มี key",
+  "req": [
+   "FR-05"
+  ],
+  "data": "เรียก NGINX :8080 โดยไม่มี key และ key ผิด",
+  "expected": "401 ทั้งสองกรณี",
+  "min": false
+ },
+ {
+  "id": "TC-SEC-2",
+  "title": "ไม่มีค่าลับหลุด",
+  "req": [
+   "NFR-08"
+  ],
+  "data": "ค้นทุกไฟล์ใน repository หา token · key · private key · อ่านตาราง users",
+  "expected": "ไม่พบ · `nginx*.conf` ไม่มี key จริง · รหัสผ่านเป็น bcrypt ทุกบัญชี",
+  "min": false
+ },
+ {
+  "id": "TC-GPU-1",
+  "title": "ผลตั้งระบบบนเครื่อง GPU",
+  "req": [
+   "FR-16"
+  ],
+  "data": "`results/serving/nginx.conf` · `nginx_access.log` · `summary.json` จากเครื่องที่เช่า",
+  "expected": "c3 มีครบทุก upstream ของ 2 GPU ในไฟล์ตั้งค่าและในล็อกจริง · `least_conn` · ทุกบรรทัดล็อกมี request id · ไม่มี key จริง",
+  "gpu": 1,
+  "min": false
+ },
+ {
+  "id": "TC-GPU-2",
+  "title": "ผลเทรนบนเครื่อง GPU",
+  "req": [
+   "FR-17"
+  ],
+  "data": "`results/train/` จากเครื่องที่เช่า",
+  "expected": "log ครบ · seed ถูก · ≥ 10 epoch · มี `baseline.pt` จาก epoch ที่ 3 · เลือก checkpoint จาก validation · เทรนไม่เกิน 60 นาที",
+  "gpu": 1,
+  "min": false
+ }
+]

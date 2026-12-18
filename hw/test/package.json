@@ -1,0 +1,5 @@
+{
+  "name": "cwn-id19-e2e",
+  "private": true,
+  "devDependencies": { "@playwright/test": "1.66.0-alpha-2026-11-09" }
+}

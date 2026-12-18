@@ -8,7 +8,7 @@ import TopBar from './_cc/TopBar';
 import BuildStamp from './_cc/BuildStamp';
 import './globals.css';
 
-export const metadata = { title: 'CoolerCheck' };
+export const metadata = { title: 'CoolerCheck', icons: { icon: '/logo.svg' } };
 export const dynamic = 'force-dynamic';
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

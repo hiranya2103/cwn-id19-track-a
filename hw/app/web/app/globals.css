@@ -1,4 +1,4 @@
-/* CoolerCheck · สไตล์ร่วมทุกหน้า (DESIGN §6.6) · สีหลัก #b91c1c · ไม่ทำ dark mode / responsive มือถือ */
+/* CoolerCheck · สไตล์ร่วมทุกหน้า (DESIGN §6.6) · สีหลัก #b91c1c · ไม่ทำ dark mode */
 :root {
   --cc-primary: #b91c1c;
   --cc-primary-dark: #991b1b;
@@ -92,3 +92,12 @@ a { color: var(--cc-primary); }
 .cc-login { width: 380px; }
 .cc-login-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .cc-login-head img, .cc-login-head svg { width: 48px; height: 48px; border-radius: 10px; }
+
+/* จอแคบ: แถบบนขึ้นบรรทัดใหม่ ปุ่มออกจากระบบไม่หลุดจอ (พบตอนสำรวจ CH-04c) */
+@media (max-width: 640px) {
+  .cc-topbar-inner { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+  .cc-nav { order: 3; width: 100%; }
+  .cc-main { padding: 16px 12px; }
+  .cc-modal { width: calc(100vw - 24px); }
+  .cc-login { width: 100%; max-width: 380px; }
+}

@@ -1,0 +1,135 @@
+$ playwright-cli -s=cwn19a-m open http://localhost:3430/login
+### Browser `cwn19a-m` opened with pid 35360.
+### Ran Playwright code
+```js
+await page.goto('http://localhost:3430/login');
+```
+### Page
+- Page URL: http://localhost:3430/login
+- Page Title: CoolerCheck
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-55-815Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-12-18T10-20-55-164Z.log#L1
+
+$ playwright-cli -s=cwn19a-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-58-735Z.yml)
+
+$ playwright-cli -s=cwn19a-m eval () => location.pathname
+"/login"
+
+$ playwright-cli -s=cwn19a-m eval () => document.querySelector('[data-testid=login-error]')?.innerText ?? null
+"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+
+$ playwright-cli -s=cwn19a-m screenshot --filename=C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\test\evidence\explore\CH-03a.png
+- [Screenshot of viewport](..\evidence\explore\CH-03a.png)
+
+$ playwright-cli -s=cwn19a-m goto http://localhost:3430/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-05-868Z.yml)
+
+$ playwright-cli -s=cwn19a-m fill [data-testid=login-username] STAFF1
+
+
+$ playwright-cli -s=cwn19a-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19a-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-10-804Z.yml)
+
+$ playwright-cli -s=cwn19a-m eval () => location.pathname
+"/login"
+
+$ playwright-cli -s=cwn19a-m eval () => document.querySelector('[data-testid=login-error]')?.innerText ?? null
+"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+
+$ playwright-cli -s=cwn19a-m goto http://localhost:3430/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-17-151Z.yml)
+
+$ playwright-cli -s=cwn19a-m fill [data-testid=login-username] staff1
+
+
+$ playwright-cli -s=cwn19a-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19a-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-22-282Z.yml)
+
+$ playwright-cli -s=cwn19a-m goto http://localhost:3430/submit
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-25-200Z.yml)
+
+$ playwright-cli -s=cwn19a-m click [data-testid=submit-files]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-26-583Z.yml)
+
+$ playwright-cli -s=cwn19a-m upload C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\app\test\fixtures\out\a8_f8_s8_01.jpg
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-28-337Z.yml)
+
+$ playwright-cli -s=cwn19a-m click [data-testid=submit-send]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-30-808Z.yml)
+
+$ playwright-cli -s=cwn19a-m goto http://localhost:3430/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-34-044Z.yml)
+
+$ playwright-cli -s=cwn19a-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[
+  [
+    "a8_f8_s8_01.jpg",
+    "OK",
+    "OK"
+  ]
+]
+
+$ playwright-cli -s=cwn19a-m click [data-testid=logout]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-37-773Z.yml)
+
+$ playwright-cli -s=cwn19a-m go-back
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-40-307Z.yml)
+
+$ playwright-cli -s=cwn19a-m eval () => location.pathname
+"/login"
+
+$ playwright-cli -s=cwn19a-m eval () => document.querySelectorAll('[data-testid=result-row]').length
+0
+
+$ playwright-cli -s=cwn19a-m screenshot --filename=C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\test\evidence\explore\CH-03c.png
+- [Screenshot of viewport](..\evidence\explore\CH-03c.png)
+
+$ playwright-cli -s=cwn19a-m goto http://localhost:3430/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-48-019Z.yml)
+
+$ playwright-cli -s=cwn19a-m fill [data-testid=login-username] staff1
+
+
+$ playwright-cli -s=cwn19a-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19a-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-52-419Z.yml)
+
+$ playwright-cli -s=cwn19a-m goto http://localhost:3430/report
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-55-420Z.yml)
+
+$ playwright-cli -s=cwn19a-m eval () => location.pathname
+"/login"
+
+$ playwright-cli -s=cwn19a-m goto http://localhost:3430/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-21-58-557Z.yml)
+
+$ playwright-cli -s=cwn19a-m fill [data-testid=login-username] admin1
+
+
+$ playwright-cli -s=cwn19a-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19a-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-22-03-726Z.yml)
+
+$ playwright-cli -s=cwn19a-m goto http://localhost:3430/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-22-06-678Z.yml)
+
+$ playwright-cli -s=cwn19a-m eval () => location.pathname
+"/login"
+
+$ playwright-cli -s=cwn19a-m close
+Browser 'cwn19a-m' closed
+
