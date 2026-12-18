@@ -515,8 +515,10 @@ tc('TC-G12-3', async () => {
 // ---------------------------------------------------------------- หน้าผล · การส่ง
 tc('TC-LIST-1', async () => {
   const c = await api('staff1');
-  for (let g = 1; g <= 10; g++) await bulk(c, many(T.normal, 30, `l${g}_`));
-  await settle(300, 150_000);
+  for (let g = 1; g <= 10; g++) {
+    await bulk(c, many(T.normal, 30, `l${g}_`));
+    if (g % 5 === 0) await settle(g * 30, 90_000); // คิวปกติต้องไม่เกิน 200 (G6)
+  }
   const r = await results();
   say(`${r.length} แถว · แถวแรก ${r[0].item}`);
   expect(r).toHaveLength(300);
