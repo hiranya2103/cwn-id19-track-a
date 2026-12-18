@@ -50,13 +50,14 @@ kill %1
 # label = hw-19a-c1ox9l · เปิดพอร์ต 8080 (สำหรับเว็บโหมด GPU) · เช่าครั้งเดียวต่อเนื่องถึงจบระยะ C
 vastai show instance <ID> --raw \
   | jq 'del(.extra_env, .jupyter_token, .onstart, .ssh_key)' > vast_instance_start.json
-scp -P <PORT> vast_instance_start.json root@<HOST>:~/         # วางใน evidence/live หลัง clone (ข้อ 2.2)
+scp -P <PORT> vast_instance_start.json recorder.py root@<HOST>:~/   # recorder.py ต้องอยู่บนเครื่องก่อนข้อ 2.1 · json วางใน evidence/live หลัง clone (ข้อ 2.2)
 ```
 
 ## 2 · `setup` 【R】 — recorder ก่อนทุกอย่าง
 
 ```bash
 # 2.1 recorder เป็นงานแรก
+command -v git rsync || (apt-get update && apt-get install -y git rsync)
 export NONCE=<NONCE>
 export GH_EVIDENCE_TOKEN=github_pat_...        # พิมพ์ใน shell ไม่เขียนลงไฟล์
 git clone --branch evidence-live --single-branch \
@@ -75,7 +76,6 @@ mv ~/vast_instance_start.json ~/evidence/evidence/live/
 ```bash
 rsync -a -e "ssh -p <PORT>" app/ai app/dashboard root@<HOST>:~/hw/app/
 rsync -a -e "ssh -p <PORT>" <t0_kit>/10/hidden_eval/ root@<HOST>:~/hw/hidden_eval/
-scp -P <PORT> recorder.py root@<HOST>:~/       # ถ้ายังไม่ได้วางก่อนข้อ 2.1
 ```
 
 【R】 ติดตั้งและตรวจเครื่อง:
@@ -83,8 +83,8 @@ scp -P <PORT> recorder.py root@<HOST>:~/       # ถ้ายังไม่ไ�
 ```bash
 echo "$NONCE" > ~/hw/NONCE                     # dashboard มุมจออ่านจากไฟล์นี้ (ไม่ใช่ค่าลับ)
 umask 077; printf 'AI_API_KEY=%s\n' '<AI_API_KEY>' > ~/hw/.env; umask 022   # cluster.sh / loadgen อ่านจากไฟล์นี้
-apt-get update && apt-get install -y nginx ffmpeg libgl1 libglib2.0-0 jq
-pip install ultralytics fastapi uvicorn python-multipart
+apt-get update && apt-get install -y nginx ffmpeg libgl1 libglib2.0-0 jq curl
+pip install ultralytics fastapi uvicorn python-multipart roboflow requests
 python3 -c "import torch;print(torch.cuda.is_available(), torch.cuda.device_count())"   # ต้องได้ True 2
 nvidia-smi
 cd ~/hw/app
