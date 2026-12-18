@@ -31,6 +31,7 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -48,15 +49,18 @@ CMD_TIMEOUT_S = 25                        # the stop command must finish well be
 
 def run_cmd(cmd, timeout):
     """-> (returncode or None, combined output). Never raises."""
-    try:
-        p = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           stdin=subprocess.DEVNULL, timeout=timeout, text=True)
-        return p.returncode, p.stdout
-    except subprocess.TimeoutExpired as exc:
-        out = exc.stdout.decode(errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
-        return None, out + f"\n(timeout after {timeout} s)"
-    except OSError as exc:
-        return None, f"{type(exc).__name__}: {exc}"
+    # output goes to a file, not a pipe: daemons started by cmd (nginx, detectors) inherit it and would keep a
+    # pipe open, so run() would wait until the timeout although cmd itself has finished
+    with tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as fh:
+        try:
+            rc, note = subprocess.run(cmd, shell=True, stdout=fh, stderr=subprocess.STDOUT,
+                                      stdin=subprocess.DEVNULL, timeout=timeout).returncode, ""
+        except subprocess.TimeoutExpired:
+            rc, note = None, f"\n(timeout after {timeout} s)"
+        except OSError as exc:
+            return None, f"{type(exc).__name__}: {exc}"
+        fh.seek(0)
+        return rc, fh.read() + note
 
 
 def stopped_from_output(text, fallback):

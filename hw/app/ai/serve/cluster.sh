@@ -115,7 +115,8 @@ start_nginx() {   # start_nginx <conf>  (access/error log are appended, never tr
   write_key_conf
   nginx -t -c "$1" >> "$SERVING_DIR/cluster.log" 2>&1 || { nginx -t -c "$1"; die "nginx -t failed for $1"; }
   stop_nginx "$1"
-  nginx -c "$1" || die "nginx did not start"
+  # no inherited stdio: the nginx daemon would keep the caller's pipe open (failover.py / ssh would wait forever)
+  nginx -c "$1" >> "$SERVING_DIR/cluster.log" 2>&1 < /dev/null || die "nginx did not start (see cluster.log)"
   for _ in $(seq 1 20); do
     [ "$(curl -s -o /dev/null -m 2 -w '%{http_code}' http://127.0.0.1:8080/nginx_health)" = 200 ] && break; sleep 0.5
   done

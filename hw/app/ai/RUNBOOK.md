@@ -90,6 +90,7 @@ nvidia-smi
 cd ~/hw/app
 export ROBOFLOW_API_KEY=...                    # พิมพ์ใน shell
 python3 ai/train/download.py                   # -> results/train/split.json (+ DATA-CARD.md)
+mkdir -p ~/hw/runs && (cd ~/hw/runs && python3 -c "from ultralytics import YOLO; YOLO('yolo11s.pt')")   # โหลด weights ตั้งต้นไว้ก่อน ไม่กินเวลาช่วง train
 # dashboard ฝั่งเครื่องที่เช่า (อ่านอย่างเดียว · ฟังที่ 127.0.0.1 เท่านั้น)
 nohup python3 dashboard/server.py remote --port 8765 > ~/dashboard-remote.log 2>&1 &
 echo $! > ~/dashboard-remote.pid
