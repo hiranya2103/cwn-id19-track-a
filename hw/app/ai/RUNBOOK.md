@@ -39,6 +39,7 @@ python3 app/dashboard/capture.py login          # ล็อกอินในห
 python3 app/dashboard/server.py sample --port 8770 &          # เปิด http://127.0.0.1:8770/
 python3 app/dashboard/capture.py run --no-upload --phase train --count 3 --interval 5
 python3 app/dashboard/capture.py check                        # ทุกภาพ <= 150 KB และกว้าง 1280
+mv app/dashboard/runtime /tmp/runtime-sample-$(date +%s)      # ย้ายภาพซ้อมออก ไม่งั้นเลขภาพจริงจะไม่เริ่มที่ 0001
 kill %1
 # 0.6 เว็บโหมดจำลองผ่าน (docker compose up -d --build) · นำ GPU ไปใช้เมื่อพร้อมเท่านั้น
 ```
@@ -48,16 +49,17 @@ kill %1
 ```bash
 # GPU รุ่นเดียวกัน 2 ใบ VRAM >= 24 GB · image pytorch/pytorch:<รุ่น>-cuda12.x-cudnn9-runtime (ไม่ใช้ vastai/pytorch)
 # label = hw-19a-c1ox9l · เปิดพอร์ต 8080 (สำหรับเว็บโหมด GPU) · เช่าครั้งเดียวต่อเนื่องถึงจบระยะ C
-vastai show instance <ID> --raw \
-  | jq 'del(.extra_env, .jupyter_token, .onstart, .ssh_key)' > vast_instance_start.json
-scp -P <PORT> vast_instance_start.json recorder.py root@<HOST>:~/   # recorder.py ต้องอยู่บนเครื่องก่อนข้อ 2.1 · json วางใน evidence/live หลัง clone (ข้อ 2.2)
+# คำสั่ง 【L】 ทุกตัวอยู่ใน ai/rent.sh (รันจาก Git Bash บน Windows ได้ ไม่ต้องมี rsync / jq) · รันที่โฟลเดอร์ hw/
+export RENT_SSH=root@<HOST> RENT_SSH_PORT=<PORT> RENT_SSH_KEY=<path ของ key> VAST_ID=<ID>   # capture.py อ่าน RENT_* ชุดเดียวกัน
+bash app/ai/rent.sh json start                 # vast_instance_start.json (ตัดค่าลับแล้ว) -> ~/ ของเครื่อง
+bash app/ai/rent.sh put <t0_kit>/recorder.py   # recorder.py ต้องอยู่บนเครื่องก่อนข้อ 2.1 · json วางใน evidence/live หลัง clone (ข้อ 2.2)
 ```
 
 ## 2 · `setup` 【R】 — recorder ก่อนทุกอย่าง
 
 ```bash
 # 2.1 recorder เป็นงานแรก
-command -v git rsync || (apt-get update && apt-get install -y git rsync)
+command -v git || (apt-get update && apt-get install -y git)
 export NONCE=<NONCE>
 export GH_EVIDENCE_TOKEN=github_pat_...        # พิมพ์ใน shell ไม่เขียนลงไฟล์
 git clone --branch evidence-live --single-branch \
@@ -74,8 +76,7 @@ mv ~/vast_instance_start.json ~/evidence/evidence/live/
 【L】 คัดลอกโค้ดและชุดวัดผลลับขึ้นเครื่อง (ไม่เปิดดูภาพ · ไม่ใส่ใน `results/`):
 
 ```bash
-rsync -a -e "ssh -p <PORT>" app/ai app/dashboard root@<HOST>:~/hw/app/
-rsync -a -e "ssh -p <PORT>" <t0_kit>/10/hidden_eval/ root@<HOST>:~/hw/hidden_eval/
+bash app/ai/rent.sh push <โฟลเดอร์ที่แตก hidden_eval_p10_coolercheck.zip> hw/hidden_eval     # จำนวนไฟล์สองฝั่งต้องเท่ากัน
 ```
 
 【R】 ติดตั้งและตรวจเครื่อง:
@@ -99,11 +100,10 @@ echo $! > ~/dashboard-remote.pid
 【L】 tunnel + dashboard + capture (เปิดค้างไว้ตลอดจนจบช่วง `eval`):
 
 ```bash
-ssh -f -N -o ServerAliveInterval=15 -p <PORT> -L 8765:127.0.0.1:8765 root@<HOST>    # nvidia-smi / log / phase
+bash app/ai/rent.sh tunnel    # nvidia-smi / log / phase
 python3 app/dashboard/server.py local --port 8770 --remote http://127.0.0.1:8765 &
 #   เปิด http://127.0.0.1:8770/ ตรวจ: ช่อง 2 อายุ <= 5 s · มุมจอมี nonce · sha ของ ~/evidence · phase = setup
-nohup python3 app/dashboard/capture.py run --ssh root@<HOST> --ssh-port <PORT> > capture.log 2>&1 &
-echo $! > capture.pid
+nohup python3 app/dashboard/capture.py run > capture.log 2>&1 &
 #   ช่วง setup ยังไม่จับภาพ (log: "phase is 'setup': not capturing") · ช่อง 1 ได้ภาพ Vast.ai ทุก 60 s
 #   ตรวจภาพ Vast.ai ที่ dashboard/runtime/vast_latest.jpg: อีเมล ยอดเงิน key ต้องเบลอ · ป้ายเครื่อง GPU uptime $/hr อ่านได้
 ```
@@ -139,7 +139,7 @@ dashboard ช่อง 4 ต้องขึ้น `ตอบแล้ว / ท�
 
 ```bash
 # 【L】 หยุดจับภาพ (รอ upload ภาพสุดท้ายเสร็จเอง)
-kill $(cat capture.pid)
+python3 app/dashboard/capture.py stop        # รอภาพสุดท้ายส่งเสร็จแล้วปิดเอง
 python3 app/dashboard/capture.py check         # local copy: ทุกภาพ <= 150 KB · รวม <= 30 MB
 # 【R】 รวมเป็น mp4 1 fps (ถ้าเกิน 10 MB สคริปต์ลด -crf 32 แล้วกว้าง 960 ให้เอง)
 bash ~/hw/app/dashboard/make_mp4.sh            # -> ~/evidence/evidence/live/timelapse/train.mp4 eval.mp4
@@ -187,16 +187,15 @@ bash ai/serve/cluster.sh down
 ls -l ~/hw/results/train/weights/ ~/evidence/evidence/live/timelapse/*.mp4
 # 8.1 【R】 เข้าช่วง teardown + vast_instance_end.json (ลบค่าลับ)
 echo teardown > ~/hw/PHASE
-# 【L】 vastai show instance <ID> --raw | jq 'del(.extra_env, .jupyter_token, .onstart, .ssh_key)' > vast_instance_end.json
-#      scp -P <PORT> vast_instance_end.json root@<HOST>:~/evidence/evidence/live/
+# 【L】 bash app/ai/rent.sh json end            # -> ~/evidence/evidence/live/
 # 8.2 【L】 คัดลอกผลกลับ (ห้ามแก้ไฟล์แม้ 1 ไบต์)
-rsync -a -e "ssh -p <PORT>" root@<HOST>:~/hw/results/ hw/results/
+bash app/ai/rent.sh pull                       # เทียบ sha256 ทุกไฟล์ให้เอง ต้องขึ้น pull OK
 # 8.3 【R】 ปิด dashboard ฝั่งเครื่องที่เช่า แล้วปิด recorder ด้วย SIGTERM (ไม่ใช้ kill -9)
 kill $(cat ~/dashboard-remote.pid)
 kill $(cat ~/recorder.pid)
 tail -f ~/recorder.log                          # รอบรรทัด: exit on signal ... final_push=ok
 # 8.4 【L】 GitHub: commit ล่าสุดของ evidence-live มี heartbeat phase=teardown · ปิด tunnel และ server.py local
-pkill -f "ssh -f -N .*8765:127.0.0.1:8765"; kill %1 2>/dev/null
+python3 app/dashboard/capture.py stop; bash app/ai/rent.sh untunnel; kill %1 2>/dev/null
 # 8.5 【L】 ลบเครื่อง แล้วเก็บผล
 vastai destroy instance <ID>
 { date -u +%Y-%m-%dT%H:%M:%SZ; vastai show instances; } > instances_empty.txt
@@ -212,7 +211,7 @@ vastai destroy instance <ID>
 
 | อาการ | ทำอย่างไร |
 |---|---|
-| ช่อง 2 ขอบเหลือง (อายุ > 5 s) | tunnel หลุด → เปิด `ssh -f -N ... -L 8765:...` ใหม่ · ดู `~/dashboard-remote.log` |
+| ช่อง 2 ขอบเหลือง (อายุ > 5 s) | tunnel หลุด → เปิด `rent.sh tunnel` ใหม่ · ดู `~/dashboard-remote.log` |
 | `capture.log` มี `LATE` หรือ `FAILED` | ตรวจ ssh ไปเครื่องที่เช่า · ภาพนั้นไม่อยู่ในโซ่ ไม่ต้องส่งซ้ำ |
 | `vast shot dropped` | มีข้อความอีเมล/คีย์ที่ยังไม่เบลอ → ช่อง 1 ใช้ภาพเดิม · ตรวจหน้า Vast.ai แล้วเพิ่ม selector ใน `BLUR_CSS` |
 | `LOGGED_OUT` | storage state หมดอายุ → `capture.py login` ใหม่ (เครื่องเรา) |

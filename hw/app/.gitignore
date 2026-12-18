@@ -11,3 +11,4 @@ test/playwright-report/
 .fresh-clone/
 *.tsbuildinfo
 test/.venv/
+dashboard/runtime/

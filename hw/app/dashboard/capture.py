@@ -7,8 +7,9 @@ What it does, every 20 s (fixed schedule, no drift) while the phase is `train` o
      The cap is 150 KB per frame: a frame over the cap is shot again at a lower quality (65, 60, ... 40)
      and that is written to capture-log.csv — the width always stays 1280.
   2. copies the frame to the rented machine AT ONCE (upload thread, in order):
-         scp -> ~/.cc_frames_tmp/<name>   then   ssh mv -> ~/evidence/evidence/live/timelapse/frames/<name>
-     (the rename means the recorder never hashes a half-written frame). One SSH master connection is reused.
+         ssh: cat > ~/.cc_frames_tmp/<name>  &&  mv -> ~/evidence/evidence/live/timelapse/frames/<name>
+     (the rename means the recorder never hashes a half-written frame). One SSH connection is reused
+     where the OS supports it (Windows OpenSSH does not: one connection per frame, ~1 s).
      A frame that lands > 60 s after its capture time is flagged LATE in the log (README: outside the chain).
   3. every --vast-every s (default 60, half-way between two frames so a slow page never delays a frame)
      opens https://cloud.vast.ai/instances/ with YOUR storage state, INJECTS CSS + JS THAT BLUR email, balance
@@ -23,9 +24,10 @@ Commands:
   python3 dashboard/capture.py run --ssh root@HOST --ssh-port PORT [--ssh-key ~/.ssh/id_ed25519]
   python3 dashboard/capture.py run --no-upload --no-vast --phase train --count 3     # local check, sample server
   python3 dashboard/capture.py check dashboard/runtime/frames                         # size / width report
-Stop with Ctrl+C or `kill <pid>`: the frame being uploaded is finished first.
+Stop with Ctrl+C, `kill <pid>` or `capture.py stop` (the only clean way for a background run on Windows):
+the frame being uploaded is finished first.
 
-Needs: pip install playwright && python3 -m playwright install chromium · ssh + scp on PATH (for upload).
+Needs: pip install playwright && python3 -m playwright install chromium · ssh on PATH (for upload).
 The storage state holds your Vast.ai session: it lives OUTSIDE the repository
 (default ~/.config/coolercheck/vast_state.json) and the script refuses a path inside app/.
 """
@@ -49,6 +51,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 APP_DIR = HERE.parent
 RUNTIME = HERE / "runtime"
+STOP_FILE = RUNTIME / "STOP"
 VIEWPORT = {"width": 1280, "height": 720}
 JPEG_QUALITY = 70
 MAX_FRAME_BYTES = 150 * 1024
@@ -165,15 +168,23 @@ class Uploader(threading.Thread):
         self.q, self.logw = queue.Queue(), logw
         ctl = Path(tempfile.gettempdir()) / f"cc-capture-{os.getuid() if hasattr(os, 'getuid') else 0}-%C"
         self.opts = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=15",
-                     "-o", "ControlMaster=auto", "-o", f"ControlPath={ctl}", "-o", "ControlPersist=600"]
+                     "-o", "StrictHostKeyChecking=accept-new"]
+        self.exe = "ssh"
+        if os.name == "nt":                          # native OpenSSH: no ControlMaster; Git's ssh may be first on PATH
+            native = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "OpenSSH" / "ssh.exe"
+            self.exe = str(native) if native.exists() else "ssh"
+        else:
+            self.opts += ["-o", "ControlMaster=auto", "-o", f"ControlPath={ctl}", "-o", "ControlPersist=600"]
         if a.ssh_key:
             self.opts += ["-i", str(Path(a.ssh_key).expanduser())]
         self.dest, self.port = a.ssh, str(a.ssh_port)
         self.remote_dir = a.remote_dir
 
-    def ssh(self, cmd: str, timeout=30):
-        return subprocess.run(["ssh", *self.opts, "-p", self.port, self.dest, cmd],
-                              capture_output=True, text=True, timeout=timeout)
+    def ssh(self, cmd: str, timeout=30, data: bytes = b""):
+        r = subprocess.run([self.exe, *self.opts, "-p", self.port, self.dest, cmd],
+                           input=data, capture_output=True, timeout=timeout)
+        r.stdout, r.stderr = r.stdout.decode("utf-8", "replace"), r.stderr.decode("utf-8", "replace")
+        return r
 
     def prepare(self) -> None:
         r = self.ssh(f"mkdir -p {self.remote_dir} {REMOTE_TMP} && echo ok")
@@ -194,11 +205,10 @@ class Uploader(threading.Thread):
             ok, err = False, ""
             for attempt in range(3):
                 try:
-                    r = subprocess.run(["scp", "-q", *self.opts, "-P", self.port, str(path),
-                                        f"{self.dest}:{REMOTE_TMP}/{path.name}"],
-                                       capture_output=True, text=True, timeout=40)
-                    if r.returncode == 0:
-                        r = self.ssh(f"mv -f {REMOTE_TMP}/{shlex.quote(path.name)} {self.remote_dir}/{shlex.quote(path.name)}")
+                    name, data = shlex.quote(path.name), path.read_bytes()
+                    # size check: a cut connection must not leave a short frame in the chain
+                    r = self.ssh(f"cat > {REMOTE_TMP}/{name} && [ $(stat -c %s {REMOTE_TMP}/{name}) -eq {len(data)} ] "
+                                 f"&& mv -f {REMOTE_TMP}/{name} {self.remote_dir}/{name}", timeout=40, data=data)
                     ok, err = r.returncode == 0, r.stderr.strip()[:200]
                 except subprocess.TimeoutExpired:
                     ok, err = False, "timeout"
@@ -224,6 +234,7 @@ class Capture:
         self.out = Path(a.out).expanduser()
         self.out.mkdir(parents=True, exist_ok=True)
         RUNTIME.mkdir(parents=True, exist_ok=True)
+        STOP_FILE.unlink(missing_ok=True)
         self.log_path = RUNTIME / "capture-log.csv"
         new = not self.log_path.exists()
         self.log_fh = open(self.log_path, "a", newline="", encoding="utf-8")
@@ -383,6 +394,9 @@ class Capture:
 
     def sleep_until(self, t: float) -> None:
         while not self.stop.is_set():
+            if STOP_FILE.exists():                   # `capture.py stop`
+                self.stop.set()
+                return
             d = t - time.time()
             if d <= 0:
                 return
@@ -428,6 +442,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     lg = sub.add_parser("login", help="save your Vast.ai storage state (opens a real browser window)")
     lg.add_argument("--storage-state", default=os.environ.get("VAST_STORAGE_STATE", str(DEFAULT_STATE)))
+    sub.add_parser("stop", help="stop the running capture after the last upload")
     ck = sub.add_parser("check", help="report size and width of every frame in a dir")
     ck.add_argument("dir", nargs="?", default=str(RUNTIME / "frames"))
     r = sub.add_parser("run", help="capture every 20 s and upload")
@@ -456,6 +471,10 @@ def main() -> None:
         return cmd_login(a)
     if a.cmd == "check":
         sys.exit(cmd_check(a))
+    if a.cmd == "stop":
+        RUNTIME.mkdir(parents=True, exist_ok=True)
+        STOP_FILE.touch()
+        return print("stop requested; the capture ends after the current frame is uploaded")
     a.phases = [p.strip() for p in a.phases.split(",") if p.strip()]
     if not a.no_upload and not a.ssh:
         raise SystemExit("--ssh user@host (or RENT_SSH) is required, or pass --no-upload for a local test")
