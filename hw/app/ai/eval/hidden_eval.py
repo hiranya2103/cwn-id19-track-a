@@ -35,6 +35,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from collections import Counter
 
@@ -200,6 +201,23 @@ def served_model(urls):
     return seen
 
 
+def require_gateway(url, key, tries=8):
+    """Stop before the first image when NGINX / key / detectors are not right: every id may be sent once only, so a
+    dead gateway would turn the whole set into errors for good. GET /v1/detect (no image) -> 405 from a live detector."""
+    req = urllib.request.Request(url.rstrip("/") + L.DETECT_PATH, headers={"Authorization": f"Bearer {key}"})
+    for _ in range(tries):                           # least_conn: several tries reach several detectors
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                code = r.status
+        except urllib.error.HTTPError as exc:
+            code = exc.code
+        except OSError as exc:
+            raise SystemExit(f"gateway check failed: {url}: {exc} - no image was sent (run cluster.sh up c3 first)")
+        if code != 405:
+            raise SystemExit(f"gateway check failed: HTTP {code} (401 = wrong AI_API_KEY, 502 = detectors down) "
+                             "- no image was sent")
+
+
 def verify(lines, ids, model, tag):
     """-> list of problems of the finished file (README: 1 line per id of manifest.csv, no duplicate)."""
     bad = []
@@ -287,6 +305,8 @@ def main(argv=None):
     if off:
         L.say(f"[eval] WARNING: not the README protocol ({'; '.join(off)}) - test run only")
 
+    if todo:
+        require_gateway(a.url, L.read_key())
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     lines = list(have)
     t0 = time.monotonic()
