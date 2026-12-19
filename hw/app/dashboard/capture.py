@@ -314,6 +314,11 @@ class Capture:
                 self.logw("vast", "vast_latest.jpg", "LOGGED_OUT", "", vpage.url[:80])
                 log("Vast.ai storage state is logged out: run `capture.py login` again")
                 return
+            try:  # the cookie banner covers the instance card: decline it once, the context remembers
+                vpage.get_by_text("Reject Non-Essential", exact=True).first.click(timeout=1500)
+                vpage.wait_for_timeout(500)
+            except Exception:
+                pass
             vpage.add_style_tag(content=BLUR_CSS)
             n = vpage.evaluate(BLUR_JS)
             vpage.wait_for_timeout(150)

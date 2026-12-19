@@ -60,6 +60,7 @@ export async function api(user: string) {
 /** เปลี่ยนผู้ใช้ในหน้าต่างเดิม เพื่อให้ GIF เห็นครบทุกบทบาท */
 export async function as(user: string, to?: string) {
   await s.ctx.clearCookies();
+  await s.page.goto('about:blank'); // ตัดการเปลี่ยนหน้าที่ยังค้างของผู้ใช้คนก่อน
   await s.page.goto('/login');
   await s.page.getByTestId('login-username').fill(user);
   await s.page.getByTestId('login-password').fill(PASSWORD);
