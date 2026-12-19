@@ -1,0 +1,549 @@
+{
+ "started": "2026-12-19T09:44:11+07:00",
+ "bug_mode": 1,
+ "passed": 85,
+ "failed": 3,
+ "skipped": 2,
+ "cases": [
+  {
+   "id": "TC-R1-1",
+   "status": "ผ่าน",
+   "got": "a3_f3_s3.jpg → ALERT",
+   "seconds": 4.7
+  },
+  {
+   "id": "TC-R1-2",
+   "status": "ผ่าน",
+   "got": "a4_f3_s3.jpg → WARN",
+   "seconds": 4.4
+  },
+  {
+   "id": "TC-R1-3",
+   "status": "ผ่าน",
+   "got": "a5_f3_s3.jpg → WARN",
+   "seconds": 4.3
+  },
+  {
+   "id": "TC-R1-4",
+   "status": "ผ่าน",
+   "got": "a7_f6_s6.jpg → WARN",
+   "seconds": 4.1
+  },
+  {
+   "id": "TC-R1-5",
+   "status": "ไม่ผ่าน",
+   "got": "a8_f6_s6.jpg → WARN Error: expect(received).toEqual(expected) // deep equality - Expected  - 2 + Received  + 2 Array [",
+   "seconds": 4.2
+  },
+  {
+   "id": "TC-R1-6",
+   "status": "ผ่าน",
+   "got": "a9_f6_s6.jpg → OK",
+   "seconds": 4.4
+  },
+  {
+   "id": "TC-R2-1",
+   "status": "ผ่าน",
+   "got": "a12_f12_s0.jpg → ALERT",
+   "seconds": 4.5
+  },
+  {
+   "id": "TC-R3-1",
+   "status": "ผ่าน",
+   "got": "a12_f12_s1.jpg → WARN",
+   "seconds": 4.3
+  },
+  {
+   "id": "TC-R3-2",
+   "status": "ผ่าน",
+   "got": "a12_f12_s2.jpg → WARN",
+   "seconds": 4.1
+  },
+  {
+   "id": "TC-R3-3",
+   "status": "ผ่าน",
+   "got": "a12_f12_s3.jpg → OK",
+   "seconds": 4.5
+  },
+  {
+   "id": "TC-R3-4",
+   "status": "ผ่าน",
+   "got": "a12_f12_s4.jpg → OK",
+   "seconds": 4.2
+  },
+  {
+   "id": "TC-R4-1",
+   "status": "ผ่าน",
+   "got": "a0_f0_s0.jpg → INVALID",
+   "seconds": 4.3
+  },
+  {
+   "id": "TC-R4-2",
+   "status": "ผ่าน",
+   "got": "a1_f0_s0.jpg → ALERT",
+   "seconds": 4.2
+  },
+  {
+   "id": "TC-R4-3",
+   "status": "ผ่าน",
+   "got": "a1_f1_s0.jpg → ALERT",
+   "seconds": 4.6
+  },
+  {
+   "id": "TC-R4-4",
+   "status": "ผ่าน",
+   "got": "a20_f18_s6.jpg → OK",
+   "seconds": 4.2
+  },
+  {
+   "id": "TC-R4-5",
+   "status": "ไม่ผ่าน",
+   "got": "a20_f19_s6.jpg → INVALID Error: expect(received).toEqual(expected) // deep equality - Expected  - 2 + Received  + 2 Array [",
+   "seconds": 4.4
+  },
+  {
+   "id": "TC-R4-6",
+   "status": "ผ่าน",
+   "got": "a20_f20_s6.jpg → INVALID",
+   "seconds": 4.6
+  },
+  {
+   "id": "TC-PRI-1",
+   "status": "ผ่าน",
+   "got": "a0_f0_s0.jpg → INVALID",
+   "seconds": 4.5
+  },
+  {
+   "id": "TC-PRI-2",
+   "status": "ผ่าน",
+   "got": "a30_f15_s1.jpg → INVALID",
+   "seconds": 4.3
+  },
+  {
+   "id": "TC-PRI-3",
+   "status": "ผ่าน",
+   "got": "a3_f3_s3_pri.jpg → ALERT",
+   "seconds": 4.1
+  },
+  {
+   "id": "TC-PRI-4",
+   "status": "ผ่าน",
+   "got": "a6_f5_s0.jpg → ALERT",
+   "seconds": 4.3
+  },
+  {
+   "id": "TC-MOCK-1",
+   "status": "ผ่าน",
+   "got": "cooler.jpg → OK",
+   "seconds": 4.3
+  },
+  {
+   "id": "TC-MOCK-2",
+   "status": "ผ่าน",
+   "got": "a9_f7_s5_a.jpg → OK",
+   "seconds": 4.1
+  },
+  {
+   "id": "TC-AUTH-1",
+   "status": "ผ่าน",
+   "got": "staff1 → /submit · staff2 → /submit · reviewer1 → /results · admin1 → /telemetry",
+   "seconds": 6.2
+  },
+  {
+   "id": "TC-AUTH-2",
+   "status": "ผ่าน",
+   "got": "login-error · เปิด /submit → /login",
+   "seconds": 3.9
+  },
+  {
+   "id": "TC-AUTH-3",
+   "status": "ผ่าน",
+   "got": "login-error ทั้งสองครั้ง",
+   "seconds": 4.7
+  },
+  {
+   "id": "TC-AUTH-4",
+   "status": "ผ่าน",
+   "got": "อยู่ที่ /login · เห็น 0 แถว",
+   "seconds": 5.6
+  },
+  {
+   "id": "TC-HEALTH-1",
+   "status": "ผ่าน",
+   "got": "health 200 · build-stamp ครบ 5 หน้า",
+   "seconds": 6.9
+  },
+  {
+   "id": "TC-G1-1",
+   "status": "ผ่าน",
+   "got": "API ชุดว่าง → 400 · HTTP 400 · 0 แถว",
+   "seconds": 3.7
+  },
+  {
+   "id": "TC-G1-2",
+   "status": "ผ่าน",
+   "got": "HTTP 201 · 1 แถว · ครบใน 0.6 วินาที",
+   "seconds": 4.8
+  },
+  {
+   "id": "TC-G1-3",
+   "status": "ผ่าน",
+   "got": "HTTP 201 · 2 แถว · ครบใน 0.6 วินาที",
+   "seconds": 4.7
+  },
+  {
+   "id": "TC-G1-4",
+   "status": "ผ่าน",
+   "got": "HTTP 201 · 29 แถว · ครบใน 2.0 วินาที",
+   "seconds": 6.0
+  },
+  {
+   "id": "TC-G1-5",
+   "status": "ผ่าน",
+   "got": "HTTP 201 · 30 แถว · ครบใน 2.3 วินาที",
+   "seconds": 6.6
+  },
+  {
+   "id": "TC-G1-6",
+   "status": "ผ่าน",
+   "got": "HTTP 400 · 0 แถว",
+   "seconds": 3.4
+  },
+  {
+   "id": "TC-G2-1",
+   "status": "ผ่าน",
+   "got": "5,242,879 ไบต์ → HTTP 201 · 1 แถว",
+   "seconds": 5.4
+  },
+  {
+   "id": "TC-G2-2",
+   "status": "ผ่าน",
+   "got": "5,242,880 ไบต์ → HTTP 201 · 1 แถว",
+   "seconds": 5.5
+  },
+  {
+   "id": "TC-G2-3",
+   "status": "ผ่าน",
+   "got": "5,242,881 ไบต์ → HTTP 400 · 0 แถว",
+   "seconds": 4.4
+  },
+  {
+   "id": "TC-G2-4",
+   "status": "ผ่าน",
+   "got": "notes.txt → HTTP 400",
+   "seconds": 4.3
+  },
+  {
+   "id": "TC-G2-5",
+   "status": "ผ่าน",
+   "got": "a8_f8_s8.png → OK",
+   "seconds": 4.4
+  },
+  {
+   "id": "TC-G2-6",
+   "status": "ผ่าน",
+   "got": "fake.jpg → HTTP 400 · zero.jpg → HTTP 400",
+   "seconds": 5.2
+  },
+  {
+   "id": "TC-G3-1",
+   "status": "ผ่าน",
+   "got": "HTTP 201 · 4 แถว",
+   "seconds": 4.5
+  },
+  {
+   "id": "TC-G3-2",
+   "status": "ผ่าน",
+   "got": "HTTP 201 · 5 แถว",
+   "seconds": 4.6
+  },
+  {
+   "id": "TC-G3-3",
+   "status": "ผ่าน",
+   "got": "HTTP 400 · 0 แถว",
+   "seconds": 3.6
+  },
+  {
+   "id": "TC-G4-1",
+   "status": "ผ่าน",
+   "got": "ลำดับ ดดดดปดดดดปดดปปปปปปปป",
+   "seconds": 5.7
+  },
+  {
+   "id": "TC-G4-2",
+   "status": "ผ่าน",
+   "got": "ด่วนติดกัน 10 รายการ seq 1–10",
+   "seconds": 5.2
+  },
+  {
+   "id": "TC-G4-3",
+   "status": "ผ่าน",
+   "got": "ลำดับ ดดดดปป",
+   "seconds": 5.0
+  },
+  {
+   "id": "TC-G5-1",
+   "status": "ผ่าน",
+   "got": "OK · ส่ง 3 ครั้ง",
+   "seconds": 6.5
+  },
+  {
+   "id": "TC-G5-2",
+   "status": "ผ่าน",
+   "got": "ERROR · ส่ง 3 ครั้ง",
+   "seconds": 6.6
+  },
+  {
+   "id": "TC-G5-3",
+   "status": "ผ่าน",
+   "got": "OK · ส่ง 1 ครั้ง",
+   "seconds": 6.3
+  },
+  {
+   "id": "TC-G5-4",
+   "status": "ผ่าน",
+   "got": "วินาทีที่ 59: PROCESSING ครั้งที่ 1 · ครั้งที่ 2 เริ่มวินาทีที่ 60.0 · หลังเปิด: OK ครั้งที่ 2",
+   "seconds": 74.0
+  },
+  {
+   "id": "TC-G6-1",
+   "status": "ผ่าน",
+   "got": "คิว 198 + 1 → HTTP 201 · 199 แถว",
+   "seconds": 4.3
+  },
+  {
+   "id": "TC-G6-2",
+   "status": "ผ่าน",
+   "got": "คิว 199 + 1 → HTTP 201 · 200 แถว",
+   "seconds": 4.2
+  },
+  {
+   "id": "TC-G6-3",
+   "status": "ไม่ผ่าน",
+   "got": "คิว 200 + 1 → HTTP 201 · 201 แถว Error: expect(received).toEqual(expected) // deep equality - Expected  - 3 + Received  + 3 Array [",
+   "seconds": 4.8
+  },
+  {
+   "id": "TC-G6-4",
+   "status": "ผ่าน",
+   "got": "คิว 200 + 9 → HTTP 429 Retry-After 120 · 200 แถว",
+   "seconds": 4.5
+  },
+  {
+   "id": "TC-G6-5",
+   "status": "ผ่าน",
+   "got": "ด่วน 5 → HTTP 201 · telemetry-pending 200",
+   "seconds": 4.9
+  },
+  {
+   "id": "TC-G8-1",
+   "status": "ผ่าน",
+   "got": "HTTP 400 · สถานะ WARN · สถานะเดิม WARN",
+   "seconds": 4.6
+  },
+  {
+   "id": "TC-G8-2",
+   "status": "ผ่าน",
+   "got": "HTTP 200 · สถานะ OK · สถานะเดิม WARN",
+   "seconds": 4.5
+  },
+  {
+   "id": "TC-G8-3",
+   "status": "ผ่าน",
+   "got": "HTTP 200 · สถานะ OK · สถานะเดิม WARN",
+   "seconds": 4.5
+  },
+  {
+   "id": "TC-G8-4",
+   "status": "ผ่าน",
+   "got": "HTTP 400 · สถานะ WARN · สถานะเดิม WARN",
+   "seconds": 4.7
+  },
+  {
+   "id": "TC-G8-5",
+   "status": "ผ่าน",
+   "got": "staff1 API → 403 · admin1 API → 403",
+   "seconds": 5.4
+  },
+  {
+   "id": "TC-G8-6",
+   "status": "ผ่าน",
+   "got": "สถานะ WARN · ไม่มีประวัติ",
+   "seconds": 5.7
+  },
+  {
+   "id": "TC-G8-7",
+   "status": "ผ่าน",
+   "got": "ประวัติ OK→ALERT · WARN→OK · สถานะเดิม WARN",
+   "seconds": 4.6
+  },
+  {
+   "id": "TC-G8-8",
+   "status": "ผ่าน",
+   "got": "เห็นเป็นข้อความ · สคริปต์ไม่ทำงาน",
+   "seconds": 4.7
+  },
+  {
+   "id": "TC-G9-1",
+   "status": "ผ่าน",
+   "got": "OK 2 · WARN 1 · INVALID 1 → 66.7",
+   "seconds": 4.6
+  },
+  {
+   "id": "TC-G9-2",
+   "status": "ผ่าน",
+   "got": "OK 1 · WARN 7 · INVALID 0 → 12.5",
+   "seconds": 4.5
+  },
+  {
+   "id": "TC-G9-3",
+   "status": "ผ่าน",
+   "got": "OK 3 · WARN 13 · INVALID 0 → 18.8",
+   "seconds": 5.1
+  },
+  {
+   "id": "TC-G9-4",
+   "status": "ผ่าน",
+   "got": "U2 อัตรา NA · total 2",
+   "seconds": 4.6
+  },
+  {
+   "id": "TC-G9-5",
+   "status": "ผ่าน",
+   "got": "66.7 → 100.0",
+   "seconds": 5.8
+  },
+  {
+   "id": "TC-G9-6",
+   "status": "ผ่าน",
+   "got": "2026-12-17: OK 1 WARN 0 · 2026-12-18: OK 0 WARN 1",
+   "seconds": 6.2
+  },
+  {
+   "id": "TC-G9-7",
+   "status": "ผ่าน",
+   "got": "date=abc → วันนี้ · พรุ่งนี้ U1 NA U2 NA",
+   "seconds": 4.0
+  },
+  {
+   "id": "TC-G10-1",
+   "status": "ผ่าน",
+   "got": "OK 599 · WARN 401 → 59.9 · data-alert red",
+   "seconds": 6.0
+  },
+  {
+   "id": "TC-G10-2",
+   "status": "ผ่าน",
+   "got": "OK 600 · WARN 400 → 60.0 · data-alert none",
+   "seconds": 5.8
+  },
+  {
+   "id": "TC-G10-3",
+   "status": "ผ่าน",
+   "got": "OK 601 · WARN 399 → 60.1 · data-alert none",
+   "seconds": 9.7
+  },
+  {
+   "id": "TC-G11-1",
+   "status": "ผ่าน",
+   "got": "2 แถว · 2026-12-19,U1,4,2,1,0,1,0,66.7",
+   "seconds": 49.7
+  },
+  {
+   "id": "TC-G12-1",
+   "status": "ผ่าน",
+   "got": "staff1: U1 U1 · staff2: U2 · reviewer1: U1 U1 U2",
+   "seconds": 34.0
+  },
+  {
+   "id": "TC-G12-2",
+   "status": "ผ่าน",
+   "got": "7 หน้า → /login ทั้งหมด",
+   "seconds": 24.1
+  },
+  {
+   "id": "TC-G12-3",
+   "status": "ผ่าน",
+   "got": "ไม่ล็อกอิน GET /api/items 403 · staff1 GET /api/telemetry 403 · staff1 GET /api/report 403 · reviewer1 GET /api/telemetry 403 · admin1 GET /api/items 403 · admin1 POST /api/batches 403 · reviewer1 POST /api/batches 403",
+   "seconds": 9.4
+  },
+  {
+   "id": "TC-LIST-1",
+   "status": "ผ่าน",
+   "got": "300 แถว · แถวแรก a8_f8_s8_01_l10_01.jpg",
+   "seconds": 62.4
+  },
+  {
+   "id": "TC-NAME-1",
+   "status": "ผ่าน",
+   "got": "\"ร้าน ที่ 5.jpg\" → OK",
+   "seconds": 11.5
+  },
+  {
+   "id": "TC-DUP-1",
+   "status": "ผ่าน",
+   "got": "1 แถว",
+   "seconds": 9.7
+  },
+  {
+   "id": "TC-TEL-1",
+   "status": "ผ่าน",
+   "got": ":8101 up 15 · :8201 up 15 · พบ request id ในล็อก 30/30",
+   "seconds": 19.4
+  },
+  {
+   "id": "TC-TEL-2",
+   "status": "ผ่าน",
+   "got": "3 → 6 โดยไม่โหลดหน้าใหม่",
+   "seconds": 13.3
+  },
+  {
+   "id": "TC-FAIL-1",
+   "status": "ผ่าน",
+   "got": "ERROR 0 จาก 20 · :8101 up · :8201 down",
+   "seconds": 62.1
+  },
+  {
+   "id": "TC-UI-1",
+   "status": "ผ่าน",
+   "got": "/login กว้าง 375/375 · /submit กว้าง 375/375 · /results กว้าง 375/375",
+   "seconds": 13.4
+  },
+  {
+   "id": "TC-UI-2",
+   "status": "ผ่าน",
+   "got": "console error 0 · ไอคอนแท็บ HTTP 200",
+   "seconds": 14.0
+  },
+  {
+   "id": "TC-API-1",
+   "status": "ผ่าน",
+   "got": "ไม่มี key 403 · key ผิด 403 · ยังมี 1 แถว · key ถูก → เหลือ 0",
+   "seconds": 11.7
+  },
+  {
+   "id": "TC-SEC-1",
+   "status": "ผ่าน",
+   "got": "ไม่มี key และ key ผิด → 401 401",
+   "seconds": 14.6
+  },
+  {
+   "id": "TC-SEC-2",
+   "status": "ผ่าน",
+   "got": "ค้น 157 ไฟล์ พบ 0 · รหัสผ่าน bcrypt 4/4",
+   "seconds": 8.5
+  },
+  {
+   "id": "TC-GPU-1",
+   "status": "รอ GPU",
+   "got": "",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-GPU-2",
+   "status": "รอ GPU",
+   "got": "",
+   "seconds": 2.5
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+
+Running 90 tests using 1 worker
+
+  ok  1 e2e\helpers.ts:186:3 › TC-R1-1 · T 9 → ALERT (4.7s)
+  ok  2 e2e\helpers.ts:186:3 › TC-R1-2 · T 10 → WARN (4.4s)
+  ok  3 e2e\helpers.ts:186:3 › TC-R1-3 · T 11 → WARN (4.3s)
+  ok  4 e2e\helpers.ts:186:3 › TC-R1-4 · T 19 → WARN (4.1s)
+  x   5 e2e\helpers.ts:186:3 › TC-R1-5 · T 20 → OK (4.2s)
+  ok  6 e2e\helpers.ts:186:3 › TC-R1-6 · T 21 → OK (4.4s)
+  ok  7 e2e\helpers.ts:186:3 › TC-R2-1 · N 0 → ALERT (4.5s)
+  ok  8 e2e\helpers.ts:186:3 › TC-R3-1 · N 1 · R3 ชนะ R1 OK → WARN (4.3s)
+  ok  9 e2e\helpers.ts:186:3 › TC-R3-2 · N 2 → WARN (4.1s)
+  ok 10 e2e\helpers.ts:186:3 › TC-R3-3 · N 3 → OK (4.5s)
+  ok 11 e2e\helpers.ts:186:3 › TC-R3-4 · N 4 → OK (4.2s)
+  ok 12 e2e\helpers.ts:186:3 › TC-R4-1 · T 0 → INVALID (4.3s)
+  ok 13 e2e\helpers.ts:186:3 › TC-R4-2 · T 1 → ALERT (4.2s)
+  ok 14 e2e\helpers.ts:186:3 › TC-R4-3 · T 2 → ALERT (4.6s)
+  ok 15 e2e\helpers.ts:186:3 › TC-R4-4 · T 44 → OK (4.2s)
+  x  16 e2e\helpers.ts:186:3 › TC-R4-5 · T 45 → OK (4.4s)
+  ok 17 e2e\helpers.ts:186:3 › TC-R4-6 · T 46 → INVALID (4.6s)
+  ok 18 e2e\helpers.ts:186:3 › TC-PRI-1 · R4 ชนะ R2 → INVALID (4.5s)
+  ok 19 e2e\helpers.ts:186:3 › TC-PRI-2 · T 46 · N 1 · R4 ชนะ R3 → INVALID (4.3s)
+  ok 20 e2e\helpers.ts:186:3 › TC-PRI-3 · T 9 · เข้า R1 ข้อเดียว → ALERT (4.1s)
+  ok 21 e2e\helpers.ts:186:3 › TC-PRI-4 · T 11 · N 0 · R2 ALERT ชนะ R1 WARN → ALERT (4.3s)
+  ok 22 e2e\helpers.ts:186:3 › TC-MOCK-1 · ชื่อไม่ตรงรูปแบบ → a8_f8_s8 → OK (4.3s)
+  ok 23 e2e\helpers.ts:186:3 › TC-MOCK-2 · มีข้อความต่อท้ายชื่อ → OK (4.1s)
+  ok 24 e2e\helpers.ts:186:3 › TC-AUTH-1 · ล็อกอิน 4 บัญชีเข้าหน้าแรกของบทบาท (6.2s)
+  ok 25 e2e\helpers.ts:186:3 › TC-AUTH-2 · รหัสผ่านผิดไม่สร้างเซสชัน (3.9s)
+  ok 26 e2e\helpers.ts:186:3 › TC-AUTH-3 · ช่องว่างเปล่าและชื่อตัวใหญ่ (4.7s)
+  ok 27 e2e\helpers.ts:186:3 › TC-AUTH-4 · ออกจากระบบแล้วกดย้อนกลับ (5.6s)
+  ok 28 e2e\helpers.ts:186:3 › TC-HEALTH-1 · health และ build-stamp ทุกหน้า (6.9s)
+  ok 29 e2e\helpers.ts:186:3 › TC-G1-1 · ชุด 0 ภาพ (3.7s)
+  ok 30 e2e\helpers.ts:186:3 › TC-G1-2 · ชุด 1 ภาพ (4.8s)
+  ok 31 e2e\helpers.ts:186:3 › TC-G1-3 · ชุด 2 ภาพ (4.7s)
+  ok 32 e2e\helpers.ts:186:3 › TC-G1-4 · ชุด 29 ภาพ (6.0s)
+  ok 33 e2e\helpers.ts:186:3 › TC-G1-5 · ชุด 30 ภาพ (6.6s)
+  ok 34 e2e\helpers.ts:186:3 › TC-G1-6 · ชุด 31 ภาพ (3.4s)
+  ok 35 e2e\helpers.ts:186:3 › TC-G2-1 · ไฟล์ 5,242,879 ไบต์ (5.4s)
+  ok 36 e2e\helpers.ts:186:3 › TC-G2-2 · ไฟล์ 5,242,880 ไบต์ (5.5s)
+  ok 37 e2e\helpers.ts:186:3 › TC-G2-3 · ไฟล์ 5,242,881 ไบต์ (4.4s)
+  ok 38 e2e\helpers.ts:186:3 › TC-G2-4 · ไฟล์ .txt ปนในชุด (4.3s)
+  ok 39 e2e\helpers.ts:186:3 › TC-G2-5 · ภาพอีกนามสกุล (4.4s)
+  ok 40 e2e\helpers.ts:186:3 › TC-G2-6 · ไฟล์ปลอมนามสกุลและไฟล์ 0 ไบต์ (5.2s)
+  ok 41 e2e\helpers.ts:186:3 › TC-G3-1 · ชุดด่วน 4 ภาพ (4.5s)
+  ok 42 e2e\helpers.ts:186:3 › TC-G3-2 · ชุดด่วน 5 ภาพ (4.6s)
+  ok 43 e2e\helpers.ts:186:3 › TC-G3-3 · ชุดด่วน 6 ภาพ (3.6s)
+  ok 44 e2e\helpers.ts:186:3 › TC-G4-1 · ด่วนแทรกได้ติดกันไม่เกิน 4 (5.7s)
+  ok 45 e2e\helpers.ts:186:3 › TC-G4-2 · ไม่มีงานปกติรอ ด่วนติดกันได้ (5.2s)
+  ok 46 e2e\helpers.ts:186:3 › TC-G4-3 · ด่วนติดกัน 3 แล้วรายการที่ 4 ยังเป็นด่วนได้ (5.0s)
+  ok 47 e2e\helpers.ts:186:3 › TC-G5-1 · ล้ม 2 ครั้งแล้วสำเร็จ (6.5s)
+  ok 48 e2e\helpers.ts:186:3 › TC-G5-2 · ล้มทุกครั้ง หยุดที่ 3 (6.6s)
+  ok 49 e2e\helpers.ts:186:3 › TC-G5-3 · สำเร็จครั้งแรก (6.3s)
+  ok 50 e2e\helpers.ts:186:3 › TC-G5-4 · AI ไม่ตอบเกิน 60 วินาที ส่งใหม่ (1.2m)
+  ok 51 e2e\helpers.ts:186:3 › TC-G6-1 · คิวปกติ 198 + 1 = 199 (4.3s)
+  ok 52 e2e\helpers.ts:186:3 › TC-G6-2 · คิวปกติ 199 + 1 = 200 (4.2s)
+  x  53 e2e\helpers.ts:186:3 › TC-G6-3 · คิวปกติ 200 + 1 = 201 (4.8s)
+  ok 54 e2e\helpers.ts:186:3 › TC-G6-4 · คิวปกติ 200 + 9 = 209 (4.5s)
+  ok 55 e2e\helpers.ts:186:3 › TC-G6-5 · คิวเต็ม ชุดด่วนยังส่งได้ (4.9s)
+  ok 56 e2e\helpers.ts:186:3 › TC-G8-1 · เหตุผล 9 ตัวอักษร (4.6s)
+  ok 57 e2e\helpers.ts:186:3 › TC-G8-2 · เหตุผล 10 ตัวอักษร (4.5s)
+  ok 58 e2e\helpers.ts:186:3 › TC-G8-3 · เหตุผล 11 ตัวอักษร (4.5s)
+  ok 59 e2e\helpers.ts:186:3 › TC-G8-4 · ช่องว่างหัวท้ายไม่นับ (4.7s)
+  ok 60 e2e\helpers.ts:186:3 › TC-G8-5 · ผู้ส่งงานและผู้ดูแลระบบแก้ผลไม่ได้ (5.4s)
+  ok 61 e2e\helpers.ts:186:3 › TC-G8-6 · ยกเลิกหรือกด Esc ไม่บันทึก (5.7s)
+  ok 62 e2e\helpers.ts:186:3 › TC-G8-7 · แก้ 2 ครั้ง ประวัติครบ (4.6s)
+  ok 63 e2e\helpers.ts:186:3 › TC-G8-8 · HTML ในเหตุผลเป็นข้อความธรรมดา (4.7s)
+  ok 64 e2e\helpers.ts:186:3 › TC-G9-1 · OK 2 จาก 3 (4.6s)
+  ok 65 e2e\helpers.ts:186:3 › TC-G9-2 · OK 1 จาก 8 (4.5s)
+  ok 66 e2e\helpers.ts:186:3 › TC-G9-3 · ปัดครึ่งขึ้น 18.75 (5.1s)
+  ok 67 e2e\helpers.ts:186:3 › TC-G9-4 · ไม่มีตัวหาร (4.6s)
+  ok 68 e2e\helpers.ts:186:3 › TC-G9-5 · อัตราเปลี่ยนตามผลที่แก้ (5.8s)
+  ok 69 e2e\helpers.ts:186:3 › TC-G9-6 · ตัดวันตามเวลาไทย (6.2s)
+  ok 70 e2e\helpers.ts:186:3 › TC-G9-7 · วันที่ผิดรูปและวันพรุ่งนี้ (4.0s)
+  ok 71 e2e\helpers.ts:186:3 › TC-G10-1 · เส้นแดง 599/401 = 59.9 (6.0s)
+  ok 72 e2e\helpers.ts:186:3 › TC-G10-2 · เส้นแดง 600/400 = 60.0 (5.8s)
+  ok 73 e2e\helpers.ts:186:3 › TC-G10-3 · เส้นแดง 601/399 = 60.1 (9.7s)
+  ok 74 e2e\helpers.ts:186:3 › TC-G11-1 · CSV ตรงกับหน้ารายงาน (49.7s)
+  ok 75 e2e\helpers.ts:186:3 › TC-G12-1 · เห็นเฉพาะหน่วยงานตัวเอง (34.0s)
+  ok 76 e2e\helpers.ts:186:3 › TC-G12-2 · พิมพ์ URL ข้ามสิทธิ์ (24.1s)
+  ok 77 e2e\helpers.ts:186:3 › TC-G12-3 · เรียก API ข้ามสิทธิ์ (9.4s)
+  ok 78 e2e\helpers.ts:186:3 › TC-LIST-1 · 300 แถวในหน้าเดียว ใหม่อยู่บน (1.0m)
+  ok 79 e2e\helpers.ts:186:3 › TC-NAME-1 · ชื่อไฟล์ภาษาไทยมีช่องว่าง (11.5s)
+  ok 80 e2e\helpers.ts:186:3 › TC-DUP-1 · ดับเบิลคลิกปุ่มส่ง (9.7s)
+  ok 81 e2e\helpers.ts:186:3 › TC-TEL-1 · งานกระจาย 2 เครื่อง และมีในล็อก (19.4s)
+  ok 82 e2e\helpers.ts:186:3 › TC-TEL-2 · หน้าระบบอัปเดตเอง (13.3s)
+  ok 83 e2e\helpers.ts:186:3 › TC-FAIL-1 · เครื่อง AI ดับ 1 ตัว (1.0m)
+  ok 84 e2e\helpers.ts:186:3 › TC-UI-1 · จอมือถือ 375 px (13.4s)
+  ok 85 e2e\helpers.ts:186:3 › TC-UI-2 · ทุกหน้าไม่มี error ใน console (14.0s)
+  ok 86 e2e\helpers.ts:186:3 › TC-API-1 · API ทดสอบต้องมีรหัส (11.7s)
+  ok 87 e2e\helpers.ts:186:3 › TC-SEC-1 · NGINX ปฏิเสธคำขอที่ไม่มี key (14.6s)
+  ok 88 e2e\helpers.ts:186:3 › TC-SEC-2 · ไม่มีค่าลับหลุด (8.5s)
+  -  89 e2e\helpers.ts:186:3 › TC-GPU-1 · ผลตั้งระบบบนเครื่อง GPU
+  -  90 e2e\helpers.ts:186:3 › TC-GPU-2 · ผลเทรนบนเครื่อง GPU
+
+
+  1) e2e\helpers.ts:186:3 › TC-R1-5 · T 20 → OK ────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   "OK",
+    -   "OK",
+    +   "WARN",
+    +   "WARN",
+      ]
+
+       at homework.spec.ts:25
+
+      23 |     const r = (await results()).find((x) => x.item === c.file)!;
+      24 |     say(`${r.item} → ${r.status}`);
+    > 25 |     expect([r.status, r.originalStatus]).toEqual([c.status, c.status]);
+         |                                          ^
+      26 |   });
+      27 |
+      28 | // ---------------------------------------------------------------- สรุปชุด (แทร็ก B)
+        at C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\test\e2e\homework.spec.ts:25:42
+        at C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\test\e2e\helpers.ts:188:5
+
+    Error Context: test-results\artifacts\homework-TC-R1-5-·-T-20-→-OK\error-context.md
+
+  2) e2e\helpers.ts:186:3 › TC-R4-5 · T 45 → OK ────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   "OK",
+    -   "OK",
+    +   "INVALID",
+    +   "INVALID",
+      ]
+
+       at homework.spec.ts:25
+
+      23 |     const r = (await results()).find((x) => x.item === c.file)!;
+      24 |     say(`${r.item} → ${r.status}`);
+    > 25 |     expect([r.status, r.originalStatus]).toEqual([c.status, c.status]);
+         |                                          ^
+      26 |   });
+      27 |
+      28 | // ---------------------------------------------------------------- สรุปชุด (แทร็ก B)
+        at C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\test\e2e\homework.spec.ts:25:42
+        at C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\test\e2e\helpers.ts:188:5
+
+    Error Context: test-results\artifacts\homework-TC-R4-5-·-T-45-→-OK\error-context.md
+
+  3) e2e\helpers.ts:186:3 › TC-G6-3 · คิวปกติ 200 + 1 = 201 ────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Array [
+    -   429,
+    -   "60",
+    -   200,
+    +   201,
+    +   null,
+    +   201,
+      ]
+
+       at homework.spec.ts:303
+
+      301 |     const n = await count();
+      302 |     say(`คิว ${c.p} + ${c.n} → HTTP ${o.status}${o.retry ? ` Retry-After ${o.retry}` : ''} · ${n} แถว`);
+    > 303 |     expect([o.status, o.retry, n]).toEqual(c.retry ? [429, String(c.retry), c.p] : [201, null, c.p + c.n]);
+          |                                    ^
+      304 |   });
+      305 | tc('TC-G6-5', async () => {
+      306 |   await fillQueue(200);
+        at C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\test\e2e\homework.spec.ts:303:36
+        at C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-a\hw\test\e2e\helpers.ts:188:5
+
+    Error Context: test-results\artifacts\homework-TC-G6-3-·-คิวปกติ-200-1-201\error-context.md
+
+  3 failed
+    e2e\helpers.ts:186:3 › TC-R1-5 · T 20 → OK ─────────────────────────────────────────────────────
+    e2e\helpers.ts:186:3 › TC-R4-5 · T 45 → OK ─────────────────────────────────────────────────────
+    e2e\helpers.ts:186:3 › TC-G6-3 · คิวปกติ 200 + 1 = 201 ─────────────────────────────────────────
+  2 skipped
+  85 passed (13.4m)

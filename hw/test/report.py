@@ -64,6 +64,8 @@ if BUG:
 
 tri = json.loads((HERE / "triage.json").read_text("utf-8")) if (HERE / "triage.json").exists() else {}
 bad = [i for i in ids if res[i]["status"] == "ไม่ผ่าน"]
+# ข้อที่ยังไม่จัดประเภทนับเป็นเว็บผิดไว้ก่อน
+web_bad = [i for i in bad if tri.get(i, ['เว็บผิด'])[0] == 'เว็บผิด']
 star = [c["id"] for c in CASES if c["min"]]
 edge = [i for i in ids if re.match(r"TC-(R\d|PRI|G[1-6]-|G8-[1-4]|G9-[1-6]|G10)", i)]
 ok = lambda xs: sum(res[i]["status"] == "ผ่าน" for i in xs)
@@ -78,7 +80,7 @@ o = [head, "", f"รัน {start:%d/%m/%Y %H:%M} น. · เว็บโหม�
      f"| รันครบ 100% และผ่าน ≥ 95% | รัน {ran}/{len(ids)} · ผ่าน {100 * n['ผ่าน'] / max(ran, 1):.1f}% ของข้อที่รัน | {mark(ran == len(ids) and n['ผ่าน'] >= .95 * ran) if ran == len(ids) else '⏳ รอข้อ GPU'} |",
      f"| ข้อขั้นต่ำของโจทย์ผ่าน 100% | {ok(star)}/{len(star)} | {mark(ok(star) == len(star))} |",
      f"| ค่าขอบไม่ผ่าน = 0 | ผ่าน {ok(edge)}/{len(edge)} | {mark(ok(edge) == len(edge))} |",
-     f"| เว็บผิดที่ยังไม่แก้ = 0 | {sum(tri.get(i, [''])[0] == 'เว็บผิด' for i in bad)} | {mark(not bad)} |",
+     f"| เว็บผิดที่ยังไม่แก้ = 0 | {len(web_bad)} | {mark(not web_bad)} |",
      f"| ชุด 30 ภาพ ≤ 60 วินาที | {t30[1] if t30 else '—'} วินาที | {mark(bool(t30) and float(t30[1]) <= 60)} |", "",
      "## ข้อที่ไม่ผ่าน", ""]
 o += ["| รหัส | ประเภท | สาเหตุ |", "|---|---|---|"] + [f"| {i} | {tri.get(i, ['ยังไม่จัด'])[0]} | {tri.get(i, ['', res[i]['got']])[1]} |" for i in bad] if bad else ["ผ่านทุกข้อที่รัน"]

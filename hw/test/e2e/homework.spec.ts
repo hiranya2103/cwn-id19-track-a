@@ -255,7 +255,9 @@ tc('TC-G5-3', async () => {
   expect(r.requestId).toMatch(/^[0-9a-f]{32}$/);
 });
 tc('TC-G5-4', async () => {
-  const picked = () => sql("SELECT attempts || ' ' || extract(epoch FROM picked_at) FROM items").split(' ').map(Number);
+  // นาฬิกาผนังของ Docker Desktop ถูกปรับไปมาได้ ±1 วินาที จึงจับเวลาด้วย /proc/uptime ที่เดินหน้าอย่างเดียว (นาฬิกาชุดเดียวกับ timer ของเว็บ)
+  // คืน [ครั้งที่, uptime ตอนเริ่มครั้งนั้น, uptime ตอนนี้]
+  const picked = () => sql("SELECT attempts || ' ' || (up - extract(epoch FROM clock_timestamp() - picked_at)) || ' ' || up FROM items, (SELECT split_part(pg_read_file('/proc/uptime', 0, 64), ' ', 1)::numeric AS up) u").split(' ').map(Number);
   await as('staff1');
   compose('pause', 'mock-ai-0', 'mock-ai-1');
   let wait = 0;
@@ -263,8 +265,9 @@ tc('TC-G5-4', async () => {
     await submit([up(T.normal)]);
     await expect.poll(() => picked()[0], { timeout: 10_000 }).toBe(1);
     const t1 = picked()[1];
+    const age = () => picked()[2] - t1;
     await as('reviewer1', '/results');
-    await s.page.waitForTimeout(Math.max(0, t1 * 1000 + 59_000 - Date.now()));
+    await expect.poll(age, { timeout: 80_000, intervals: [200] }).toBeGreaterThanOrEqual(58.5);
     const [r] = await data('result-row');
     say(`วินาทีที่ 59: ${r.status} ครั้งที่ ${r.attempts}`);
     expect([r.status, r.attempts]).toEqual(['PROCESSING', '1']);
