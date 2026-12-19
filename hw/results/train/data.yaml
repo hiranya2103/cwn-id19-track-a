@@ -1,0 +1,11 @@
+# CoolerCheck · hw-19a-c1ox9l · prepared from Roboflow roboflow-100/soda-bottles v4
+# source names (re-indexed by name): ['coca-cola', 'fanta', 'sprite']
+# Test Set removed after download and never used
+path: /root/hw/data/soda-bottles-4/prepared
+train: train/images
+val: valid/images
+nc: 3
+names:
+- coca-cola
+- fanta
+- sprite

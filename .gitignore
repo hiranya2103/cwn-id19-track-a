@@ -38,3 +38,8 @@ Thumbs.db
 *.tsbuildinfo
 test/fixtures/out/
 logs/*.log
+
+# > 50 MB: committed as .gz (README) · per-process server logs are not deliverables
+hw/results/serving/loadgen_raw.jsonl
+hw/results/serving/nginx_error.log
+hw/results/serving/server_*.log

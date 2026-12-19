@@ -2,6 +2,7 @@
   python gpu_scene.py e2e --images DIR --ids ids.txt   ส่ง 10 รายการแรกของ ORDER ผ่านเว็บ -> gpu-e2e.gif + results/deploy/E2E.md
   python gpu_scene.py load                             หน้า /telemetry 18 วินาทีขณะยิงโหลดแบบ c3 -> gpu-load.gif
   python gpu_scene.py failover --t0 EPOCH              หน้า /telemetry วินาทีที่ 25-45 นับจาก t0 -> gpu-failover.gif
+failover ต้องเปิดเว็บด้วย DISPATCH_WORKERS=32 เพื่อให้มีคำขอค้างอยู่ที่ทุก upstream ตอนหยุด GPU 1
 load และ failover ส่งภาพทดสอบของเราเองผ่านเว็บทีละน้อย เพื่อให้ตัวนับของเว็บเห็น upstream (loadgen ยิงตรงที่เครื่องเช่า ไม่ผ่านเว็บ)
 """
 import argparse, io, json, os, re, shutil, subprocess, threading, time
@@ -46,22 +47,25 @@ def gif(webm, name, start, secs, speed=1.0):
     print(name, round(out.stat().st_size / 1048576, 2), "MB", round(secs / speed, 1), "s")
 
 
-def trickle(stop, log):
-    """ส่งภาพทดสอบ 2 ภาพทุก 0.5 วินาทีผ่านเว็บ"""
+def trickle(stop, log, per):
+    """ส่งภาพทดสอบชุดละ per ภาพผ่านเว็บต่อเนื่อง · คิวเต็ม (429 ตาม G6) ให้รอแล้วส่งใหม่"""
+    body, mime = FIX.read_bytes(), "image/png" if FIX.suffix == ".png" else "image/jpeg"
     with sync_playwright() as pw:
-        c, n, body = api(pw, "staff1"), 0, FIX.read_bytes()
-        mime = "image/png" if FIX.suffix == ".png" else "image/jpeg"
+        c, n = api(pw, "staff1"), 0
         while not stop.is_set():
-            n += 1
-            r = c.post("/api/batches", multipart={"files": {"name": f"scene_{n:04d}{FIX.suffix}", "mimeType": mime, "buffer": body}, "urgent": "false"},
-                       headers={"Accept": "application/json"})
+            parts, b = [], "scene" + str(n)
+            for k in range(per):
+                n += 1
+                parts.append(f'--{b}\r\nContent-Disposition: form-data; name="files"; filename="scene_{n:05d}{FIX.suffix}"\r\nContent-Type: {mime}\r\n\r\n'.encode() + body + b"\r\n")
+            parts.append(f'--{b}\r\nContent-Disposition: form-data; name="urgent"\r\n\r\nfalse\r\n--{b}--\r\n'.encode())
+            r = c.post("/api/batches", data=b"".join(parts), headers={"Accept": "application/json", "Content-Type": f"multipart/form-data; boundary={b}"})
             log.append(r.status)
-            stop.wait(0.25)
+            stop.wait(0.25 if r.status == 201 else 0.5)
 
 
 def telemetry_scene(a, name):
     stop, log = threading.Event(), []
-    th = threading.Thread(target=trickle, args=(stop, log)); th.start()
+    th = threading.Thread(target=trickle, args=(stop, log, 20 if name == "failover" else 4)); th.start()
     shutil.rmtree(TMP / name, ignore_errors=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=BROWSER)
@@ -80,7 +84,7 @@ def telemetry_scene(a, name):
     stop.set(); th.join()
     for r in rows[:: max(1, len(rows) // 12)]:
         print(r)
-    print("web requests", len(log), "not 201:", [s for s in log if s != 201][:5])
+    print("web requests", len(log), "not 201:", {s: log.count(s) for s in set(log)})
     gif(webm, f"gpu-{name}.gif", t_from - t_video, secs)
 
 

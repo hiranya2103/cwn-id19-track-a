@@ -45,7 +45,7 @@ json.dump(d, sys.stdout, indent=2, ensure_ascii=False)' > "$f"
   untunnel) kill "$(cat "$PIDF")" && echo "tunnel closed" ;;
   pull)
     out="$(cd "$APP/.." && pwd)/results"; mkdir -p "$out"
-    r 'tar -C ~/hw/results -cf - .' | tar -C "$out" -xf -
+    r 'tar -C ~/hw/results -czf - .' | tar -C "$out" -xzf -
     r 'cd ~/hw/results && find . -type f -exec sha256sum {} +' | tr -d '*' > "$APP/dashboard/runtime/pull.sha256"
     [ -s "$APP/dashboard/runtime/pull.sha256" ] || { echo "no checksums" >&2; exit 1; }
     (cd "$out" && sha256sum -c --quiet "$APP/dashboard/runtime/pull.sha256") && echo "pull OK · $(wc -l < "$APP/dashboard/runtime/pull.sha256") files, every sha256 matches" ;;

@@ -1,0 +1,27 @@
+{
+  "tag": "hw-19a-c1ox9l",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 1163.8,
+  "best_epoch": 26,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "28dbcd203a11e5b645fe9e3221de52c542663a30b0534a7dffa3dc86eeb70469",
+      "bytes": 19200986
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "89775f030aeba38e580fe7e686ef6144129043341bffd0b6889f3ac9456909d4",
+      "bytes": 94882723
+    }
+  ],
+  "baseline_epoch": 3,
+  "epochs_completed": 40,
+  "image_size": 1024,
+  "classes": [
+    "coca-cola",
+    "fanta",
+    "sprite"
+  ],
+  "seed": 1606438874
+}

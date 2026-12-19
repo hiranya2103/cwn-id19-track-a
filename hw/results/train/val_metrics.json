@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "n": 486,
+    "n_agree": 416,
+    "status_agreement": 85.6,
+    "wape_cola": 9.2,
+    "wape_fanta": 6.8,
+    "wape_sprite": 7.3,
+    "wape_total": 5.8,
+    "conf_threshold": 0.31,
+    "missing_ids": 0,
+    "duplicate_ids": 0,
+    "errors": 0
+  },
+  "trained": {
+    "n": 486,
+    "n_agree": 467,
+    "status_agreement": 96.1,
+    "wape_cola": 4.9,
+    "wape_fanta": 4.3,
+    "wape_sprite": 4.6,
+    "wape_total": 3.6,
+    "conf_threshold": 0.31,
+    "missing_ids": 0,
+    "duplicate_ids": 0,
+    "errors": 0
+  },
+  "delta_status_agreement": 10.5,
+  "tag": "hw-19a-c1ox9l",
+  "split": "validation",
+  "n_ids": 486,
+  "computed_utc": "2026-12-19T04:04:16.949Z",
+  "source": "val_predictions.jsonl"
+}

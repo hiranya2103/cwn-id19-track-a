@@ -1,0 +1,36 @@
+{
+  "tag": "hw-19a-c1ox9l",
+  "t0_utc": "2026-12-19T04:50:53.830Z",
+  "stop_utc": "2026-12-19T04:51:23.830Z",
+  "restart_utc": "2026-12-19T04:52:24.416Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8201",
+    "127.0.0.1:8202",
+    "127.0.0.1:8203",
+    "127.0.0.1:8204"
+  ],
+  "n_users": 96,
+  "run": 2,
+  "c3_capacity": 192,
+  "duration_s": 90,
+  "planned_stop_s": 30,
+  "stop_offset_s": 30.0,
+  "stop_returned_utc": "2026-12-19T04:51:23.897Z",
+  "stop_cmd": "bash /root/hw/app/ai/serve/cluster.sh stop-gpu1",
+  "stop_rc": 0,
+  "stop_output": "[cluster 2026-12-19T04:51:23.878Z] STOP-GPU1 kill -9 ports 8201 8202 8203 8204 at 2026-12-19T04:51:23.875Z",
+  "end_utc": "2026-12-19T04:52:24.416Z",
+  "restart_cmd": "bash /root/hw/app/ai/serve/cluster.sh up c3",
+  "restart_rc": 0,
+  "requests": 5791,
+  "upstream_ports_seen": [
+    "8101",
+    "8102",
+    "8103",
+    "8104",
+    "8201",
+    "8202",
+    "8203",
+    "8204"
+  ]
+}

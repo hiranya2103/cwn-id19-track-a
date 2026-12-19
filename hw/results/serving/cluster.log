@@ -1,0 +1,94 @@
+[cluster 2026-12-19T04:04:18.014Z] up c3 model=/root/hw/results/train/weights/baseline.pt train_config=/root/hw/results/train/train-config.json max_batch=32 max_wait_ms=5 per_gpu=4
+[cluster 2026-12-19T04:04:18.185Z] start gpu0 port 8101 MAX_BATCH=32 pid 8698 log server_8101.log
+[cluster 2026-12-19T04:04:18.381Z] start gpu0 port 8102 MAX_BATCH=32 pid 8769 log server_8102.log
+[cluster 2026-12-19T04:04:18.581Z] start gpu0 port 8103 MAX_BATCH=32 pid 8905 log server_8103.log
+[cluster 2026-12-19T04:04:18.791Z] start gpu0 port 8104 MAX_BATCH=32 pid 9039 log server_8104.log
+[cluster 2026-12-19T04:04:18.987Z] start gpu1 port 8201 MAX_BATCH=32 pid 9174 log server_8201.log
+[cluster 2026-12-19T04:04:19.096Z] start gpu1 port 8202 MAX_BATCH=32 pid 9310 log server_8202.log
+[cluster 2026-12-19T04:04:19.277Z] start gpu1 port 8203 MAX_BATCH=32 pid 9318 log server_8203.log
+[cluster 2026-12-19T04:04:19.390Z] start gpu1 port 8204 MAX_BATCH=32 pid 9395 log server_8204.log
+[cluster 2026-12-19T04:04:46.016Z] ready: 8101 8102 8103 8104 8201 8202 8203 8204
+nginx: the configuration file /root/hw/app/ai/serve/nginx.conf syntax is ok
+nginx: configuration file /root/hw/app/ai/serve/nginx.conf test is successful
+[cluster 2026-12-19T04:04:46.065Z] nginx :8080 up with nginx.conf
+[cluster 2026-12-19T04:04:46.070Z] READY c3 ports 8101 8102 8103 8104 8201 8202 8203 8204
+[cluster 2026-12-19T04:04:51.356Z] up c3 model=/root/hw/results/train/weights/best.pt train_config=/root/hw/results/train/train-config.json max_batch=32 max_wait_ms=5 per_gpu=4
+[cluster 2026-12-19T04:04:52.680Z] start gpu0 port 8101 MAX_BATCH=32 pid 10663 log server_8101.log
+[cluster 2026-12-19T04:04:52.873Z] start gpu0 port 8102 MAX_BATCH=32 pid 10734 log server_8102.log
+[cluster 2026-12-19T04:04:52.991Z] start gpu0 port 8103 MAX_BATCH=32 pid 10805 log server_8103.log
+[cluster 2026-12-19T04:04:53.180Z] start gpu0 port 8104 MAX_BATCH=32 pid 10879 log server_8104.log
+[cluster 2026-12-19T04:04:53.372Z] start gpu1 port 8201 MAX_BATCH=32 pid 11015 log server_8201.log
+[cluster 2026-12-19T04:04:53.386Z] start gpu1 port 8202 MAX_BATCH=32 pid 11087 log server_8202.log
+[cluster 2026-12-19T04:04:53.576Z] start gpu1 port 8203 MAX_BATCH=32 pid 11094 log server_8203.log
+[cluster 2026-12-19T04:04:53.777Z] start gpu1 port 8204 MAX_BATCH=32 pid 11228 log server_8204.log
+[cluster 2026-12-19T04:05:17.960Z] ready: 8101 8102 8103 8104 8201 8202 8203 8204
+nginx: the configuration file /root/hw/app/ai/serve/nginx.conf syntax is ok
+nginx: configuration file /root/hw/app/ai/serve/nginx.conf test is successful
+[cluster 2026-12-19T04:05:18.502Z] nginx stopped
+[cluster 2026-12-19T04:05:18.536Z] nginx :8080 up with nginx.conf
+[cluster 2026-12-19T04:05:18.542Z] READY c3 ports 8101 8102 8103 8104 8201 8202 8203 8204
+[cluster 2026-12-19T04:06:48.619Z] up c1 model=/root/hw/results/train/weights/best.pt train_config=/root/hw/results/train/train-config.json max_batch=1 max_wait_ms=5 per_gpu=1
+[cluster 2026-12-19T04:06:50.973Z] start gpu0 port 8101 MAX_BATCH=1 pid 13061 log server_8101.log
+[cluster 2026-12-19T04:06:57.068Z] ready: 8101
+nginx: the configuration file /root/hw/app/ai/serve/nginx_c1.conf syntax is ok
+nginx: configuration file /root/hw/app/ai/serve/nginx_c1.conf test is successful
+[cluster 2026-12-19T04:06:57.609Z] nginx stopped
+[cluster 2026-12-19T04:06:57.640Z] nginx :8080 up with nginx_c1.conf
+[cluster 2026-12-19T04:06:57.645Z] READY c1 ports 8101
+[cluster 2026-12-19T04:18:16.263Z] up c2 model=/root/hw/results/train/weights/best.pt train_config=/root/hw/results/train/train-config.json max_batch=32 max_wait_ms=5 per_gpu=1
+[cluster 2026-12-19T04:18:16.974Z] start gpu0 port 8101 MAX_BATCH=32 pid 15163 log server_8101.log
+[cluster 2026-12-19T04:18:39.246Z] ready: 8101
+nginx: the configuration file /root/hw/app/ai/serve/nginx_c2.conf syntax is ok
+nginx: configuration file /root/hw/app/ai/serve/nginx_c2.conf test is successful
+[cluster 2026-12-19T04:18:39.787Z] nginx stopped
+[cluster 2026-12-19T04:18:39.815Z] nginx :8080 up with nginx_c2.conf
+[cluster 2026-12-19T04:18:39.819Z] READY c2 ports 8101
+[cluster 2026-12-19T04:31:17.220Z] up c3 model=/root/hw/results/train/weights/best.pt train_config=/root/hw/results/train/train-config.json max_batch=32 max_wait_ms=5 per_gpu=4
+[cluster 2026-12-19T04:31:18.376Z] start gpu0 port 8101 MAX_BATCH=32 pid 17763 log server_8101.log
+[cluster 2026-12-19T04:31:18.490Z] start gpu0 port 8102 MAX_BATCH=32 pid 17834 log server_8102.log
+[cluster 2026-12-19T04:31:18.676Z] start gpu0 port 8103 MAX_BATCH=32 pid 17844 log server_8103.log
+[cluster 2026-12-19T04:31:18.799Z] start gpu0 port 8104 MAX_BATCH=32 pid 17978 log server_8104.log
+[cluster 2026-12-19T04:31:18.979Z] start gpu1 port 8201 MAX_BATCH=32 pid 18050 log server_8201.log
+[cluster 2026-12-19T04:31:19.191Z] start gpu1 port 8202 MAX_BATCH=32 pid 18058 log server_8202.log
+[cluster 2026-12-19T04:31:19.390Z] start gpu1 port 8203 MAX_BATCH=32 pid 18320 log server_8203.log
+[cluster 2026-12-19T04:31:19.580Z] start gpu1 port 8204 MAX_BATCH=32 pid 18398 log server_8204.log
+[cluster 2026-12-19T04:31:43.652Z] ready: 8101 8102 8103 8104 8201 8202 8203 8204
+nginx: the configuration file /root/hw/app/ai/serve/nginx.conf syntax is ok
+nginx: configuration file /root/hw/app/ai/serve/nginx.conf test is successful
+[cluster 2026-12-19T04:31:44.193Z] nginx stopped
+[cluster 2026-12-19T04:31:44.225Z] nginx :8080 up with nginx.conf
+[cluster 2026-12-19T04:31:44.229Z] READY c3 ports 8101 8102 8103 8104 8201 8202 8203 8204
+[cluster 2026-12-19T04:47:53.972Z] STOP-GPU1 kill -9 ports 8201 8202 8203 8204 at 2026-12-19T04:47:53.959Z
+[cluster 2026-12-19T04:48:54.813Z] up c3 model=/root/hw/results/train/weights/best.pt train_config=/root/hw/results/train/train-config.json max_batch=32 max_wait_ms=5 per_gpu=4
+[cluster 2026-12-19T04:48:56.076Z] start gpu0 port 8101 MAX_BATCH=32 pid 22169 log server_8101.log
+[cluster 2026-12-19T04:48:56.195Z] start gpu0 port 8102 MAX_BATCH=32 pid 22240 log server_8102.log
+[cluster 2026-12-19T04:48:56.380Z] start gpu0 port 8103 MAX_BATCH=32 pid 22311 log server_8103.log
+[cluster 2026-12-19T04:48:56.500Z] start gpu0 port 8104 MAX_BATCH=32 pid 22382 log server_8104.log
+[cluster 2026-12-19T04:48:56.676Z] start gpu1 port 8201 MAX_BATCH=32 pid 22391 log server_8201.log
+[cluster 2026-12-19T04:48:56.805Z] start gpu1 port 8202 MAX_BATCH=32 pid 22590 log server_8202.log
+[cluster 2026-12-19T04:48:56.988Z] start gpu1 port 8203 MAX_BATCH=32 pid 22661 log server_8203.log
+[cluster 2026-12-19T04:48:57.189Z] start gpu1 port 8204 MAX_BATCH=32 pid 22795 log server_8204.log
+[cluster 2026-12-19T04:49:21.370Z] ready: 8101 8102 8103 8104 8201 8202 8203 8204
+nginx: the configuration file /root/hw/app/ai/serve/nginx.conf syntax is ok
+nginx: configuration file /root/hw/app/ai/serve/nginx.conf test is successful
+[cluster 2026-12-19T04:49:21.912Z] nginx stopped
+[cluster 2026-12-19T04:49:21.941Z] nginx :8080 up with nginx.conf
+[cluster 2026-12-19T04:49:21.945Z] READY c3 ports 8101 8102 8103 8104 8201 8202 8203 8204
+[cluster 2026-12-19T04:51:23.878Z] STOP-GPU1 kill -9 ports 8201 8202 8203 8204 at 2026-12-19T04:51:23.875Z
+[cluster 2026-12-19T04:52:24.431Z] up c3 model=/root/hw/results/train/weights/best.pt train_config=/root/hw/results/train/train-config.json max_batch=32 max_wait_ms=5 per_gpu=4
+[cluster 2026-12-19T04:52:25.676Z] start gpu0 port 8101 MAX_BATCH=32 pid 24356 log server_8101.log
+[cluster 2026-12-19T04:52:25.773Z] start gpu0 port 8102 MAX_BATCH=32 pid 24427 log server_8102.log
+[cluster 2026-12-19T04:52:25.886Z] start gpu0 port 8103 MAX_BATCH=32 pid 24434 log server_8103.log
+[cluster 2026-12-19T04:52:26.173Z] start gpu0 port 8104 MAX_BATCH=32 pid 24505 log server_8104.log
+[cluster 2026-12-19T04:52:26.471Z] start gpu1 port 8201 MAX_BATCH=32 pid 24640 log server_8201.log
+[cluster 2026-12-19T04:52:26.482Z] start gpu1 port 8202 MAX_BATCH=32 pid 24900 log server_8202.log
+[cluster 2026-12-19T04:52:26.687Z] start gpu1 port 8203 MAX_BATCH=32 pid 24907 log server_8203.log
+[cluster 2026-12-19T04:52:26.798Z] start gpu1 port 8204 MAX_BATCH=32 pid 25167 log server_8204.log
+[cluster 2026-12-19T04:52:51.533Z] ready: 8101 8102 8103 8104 8201 8202 8203 8204
+nginx: the configuration file /root/hw/app/ai/serve/nginx.conf syntax is ok
+nginx: configuration file /root/hw/app/ai/serve/nginx.conf test is successful
+[cluster 2026-12-19T04:52:52.073Z] nginx stopped
+[cluster 2026-12-19T04:52:52.107Z] nginx :8080 up with nginx.conf
+[cluster 2026-12-19T04:52:52.112Z] READY c3 ports 8101 8102 8103 8104 8201 8202 8203 8204
+[cluster 2026-12-19T04:53:02.784Z] nginx stopped
+[cluster 2026-12-19T04:53:03.919Z] down

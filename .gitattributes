@@ -11,3 +11,5 @@ Dockerfile text eol=lf
 *.pt binary
 *.gz binary
 *.zip binary
+# raw evidence: bytes must stay identical to the sha256 in the heartbeat
+hw/results/** -text
