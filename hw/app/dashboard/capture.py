@@ -315,8 +315,11 @@ class Capture:
                 log("Vast.ai storage state is logged out: run `capture.py login` again")
                 return
             try:  # the cookie banner covers the instance card: decline it once, the context remembers
-                vpage.get_by_text("Reject Non-Essential", exact=True).first.click(timeout=1500)
-                vpage.wait_for_timeout(500)
+                deny = vpage.locator("button.osano-cm-denyAll")  # the page stacks two copies: top one first
+                for i in reversed(range(deny.count())):
+                    if deny.nth(i).is_visible():
+                        deny.nth(i).click(timeout=2000)
+                        vpage.wait_for_timeout(600)
             except Exception:
                 pass
             vpage.add_style_tag(content=BLUR_CSS)
