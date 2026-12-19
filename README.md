@@ -28,3 +28,4 @@ docker compose up -d --build
 - [Requirements](hw/docs/REQUIREMENTS.md) · [Design](hw/docs/DESIGN.md)
 - [ผลทดสอบ](hw/test/TEST-REPORT.md)
 - [เทียบก่อนและหลังเทรน](hw/results/train/COMPARE.md) · [ผล Serving](hw/results/serving/SERVING.md)
+- [หลักฐานการเช่าเครื่อง GPU](hw/evidence/GPU-PROOF.md) · [หลักฐานสดทั้งหมด](../../tree/evidence-live/evidence/live)
